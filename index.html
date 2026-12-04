@@ -137,6 +137,61 @@ section{position:relative}
 .cinta-in span::after{content:"✦";font-style:normal;font-size:.8rem;opacity:.7}
 @keyframes cinta{to{transform:translateX(-50%)}}
 
+/* Diseña tu mantel (chat) */
+.disena{background:linear-gradient(180deg,var(--crudo) 0,#F1E6D7 100%)}
+.chat-grid{display:grid;grid-template-columns:5fr 6fr;gap:28px;align-items:stretch}
+.chat{background:var(--papel);border-radius:28px;box-shadow:var(--sombra);display:flex;flex-direction:column;height:min(640px,82svh);overflow:hidden;border:1px solid rgba(255,255,255,.7)}
+.chat-top{display:flex;align-items:center;gap:12px;padding:16px 18px;border-bottom:1px solid var(--linea)}
+.chat-top .av{width:42px;height:42px;border-radius:50%;background:linear-gradient(140deg,#E3A889,#A65A3F);display:grid;place-items:center;font-family:var(--serif);font-size:1.3rem;color:#FFF8F0;flex:0 0 auto}
+.chat-top b{display:block;font-weight:500}
+.chat-top small{color:var(--tinta2);font-size:.82rem}
+.chat-top .badge{margin-left:auto;font-size:.68rem;letter-spacing:.14em;padding:4px 9px;border-radius:99px;background:rgba(111,128,88,.16);color:#4F6138;font-weight:600}
+.chat-log{flex:1;overflow-y:auto;padding:18px 16px;display:flex;flex-direction:column;gap:10px;scroll-behavior:smooth}
+.msg{max-width:86%;padding:11px 15px;border-radius:20px;font-size:.98rem;line-height:1.45;white-space:pre-wrap;animation:sube .35s cubic-bezier(.2,.8,.2,1)}
+.msg.ella{background:var(--crudo2);border-bottom-left-radius:6px;align-self:flex-start}
+.msg.tu{background:var(--terra);color:#FFF8F0;border-bottom-right-radius:6px;align-self:flex-end;display:grid;gap:8px}
+.msg.tu canvas{border-radius:12px;display:block}
+.msg.tu p{margin:0}
+.puntos{display:inline-flex;gap:4px;padding:4px 2px}
+.puntos i{width:7px;height:7px;border-radius:50%;background:var(--tinta2);opacity:.4;animation:punto 1s infinite}
+.puntos i:nth-child(2){animation-delay:.15s}.puntos i:nth-child(3){animation-delay:.3s}
+@keyframes punto{50%{opacity:1;transform:translateY(-2px)}}
+.chat-chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 16px 10px}
+.chat-chips:empty{display:none}
+.chipc{display:inline-flex;align-items:center;gap:8px;padding:8px 14px 8px 10px;border-radius:999px;border:1.5px solid rgba(166,90,63,.35);color:var(--terra);font-size:.9rem;font-weight:500;background:#FFF;transition:background .2s,transform .2s}
+.chipc:hover{background:#FBEFE7;transform:translateY(-1px)}
+.chipc canvas{width:22px;height:22px;border-radius:50%}
+.chipc i{width:18px;height:18px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+.chat-in{display:flex;gap:8px;align-items:center;padding:12px 14px 14px;border-top:1px solid var(--linea)}
+.chat-in.ocupado{opacity:.6;pointer-events:none}
+.chat-in input[type=text]{flex:1;min-width:0;height:46px;border-radius:999px;border:1.5px solid var(--linea);background:#FFF;padding:0 16px;font:inherit;font-size:.95rem;color:var(--tinta)}
+.chat-in .adj,.chat-in button{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;flex:0 0 auto;cursor:pointer}
+.chat-in .adj{background:var(--crudo2);color:var(--tinta2)}
+.chat-in button{background:var(--terra);color:#FFF8F0}
+.chat-in svg{width:20px;height:20px}
+.diseno{background:var(--papel);border-radius:28px;box-shadow:0 1px 0 var(--linea);padding:18px;display:flex;flex-direction:column;gap:14px}
+.diseno-marco canvas{width:100%;aspect-ratio:4/3;border-radius:20px;display:block}
+.ficha{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;font-size:.92rem;padding:0 6px}
+.ficha dt{color:var(--tinta2)}
+.ficha dd{font-weight:500}
+.diseno-acc{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto}
+.diseno-acc .btn{height:48px;padding:0 20px;font-size:.92rem}
+.aplic{margin-top:44px}
+.aplic h3{font-size:2rem;margin-bottom:18px}
+.aplic-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.uso{background:var(--papel);border-radius:22px;overflow:hidden;box-shadow:0 1px 0 var(--linea);margin:0}
+.uso canvas{width:100%;aspect-ratio:4/3;display:block}
+.uso figcaption{padding:14px 16px 16px;display:grid;gap:4px}
+.uso b{font-family:var(--serif);font-weight:420;font-size:1.2rem}
+.uso span{color:var(--tinta2);font-size:.9rem;line-height:1.45}
+.combina{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:18px}
+.combina b{font-family:var(--serif);font-weight:420;font-size:1.15rem;margin-right:6px}
+.tag{padding:7px 13px;border-radius:999px;background:var(--crudo2);font-size:.88rem}
+@media (max-width:980px){.chat-grid{grid-template-columns:1fr}.aplic-grid{grid-template-columns:1fr 1fr}.chat{height:min(560px,76svh)}}
+@media (max-width:560px){.aplic-grid{grid-template-columns:1fr}}
+.hero-txt .btn{pointer-events:auto;margin-top:18px}
+@media (max-width:900px){.hero-txt .btn{display:none}}
+
 /* Las telas */
 .telas-grid{display:grid;grid-template-columns:6fr 5fr;gap:56px;align-items:start}
 .telas-vis{position:sticky;top:96px}
@@ -354,13 +409,14 @@ footer{padding:80px 0 40px;background:var(--crudo)}
     <a class="logo" href="#inicio" aria-label="Caná, inicio"><b>Caná</b><small>EL ARTE DE COMPARTIR</small></a>
     <ul>
       <li><a href="#inicio">Tu mesa en 3D</a></li>
+      <li><a href="#disena">Diséñalo</a></li>
       <li><a href="#colecciones">Las telas</a></li>
       <li><a href="#probador">Pruébalo en tu mesa</a></li>
       <li><a href="#medida">A tu medida</a></li>
       <li><a href="#taller">El taller</a></li>
       <li><a href="#profesional">Profesionales</a></li>
     </ul>
-    <a class="btn btn-1" href="#probador">Probar en mi mesa</a>
+    <a class="btn btn-1" href="#disena">Diseña tu mantel</a>
   </div>
 </header>
 
@@ -375,6 +431,7 @@ footer{padding:80px 0 40px;background:var(--crudo)}
     <span class="eyebrow">Mantelería de autor</span>
     <h1>Cada mesa, <em>una historia.</em></h1>
     <p>Elige la tela, la forma de tu mesa y la caída, y mírala desde todos los ángulos.</p>
+    <a class="btn btn-1" href="#disena">Diséñalo conmigo</a>
   </div>
   <div class="dock" id="dock">
     <div class="tabs" role="tablist" aria-label="Diseña tu mesa" id="dockTabs"></div>
@@ -384,13 +441,49 @@ footer{padding:80px 0 40px;background:var(--crudo)}
 
 <div class="cinta" aria-hidden="true"><div class="cinta-in" id="cinta"></div></div>
 
+<!-- DISEÑA TU MANTEL -->
+<section class="sec disena" id="disena">
+  <div class="wrap">
+    <div class="sec-head rev">
+      <span class="cap-n" aria-hidden="true">I</span>
+      <span class="eyebrow">Capítulo I · Diséñalo conmigo</span>
+      <h2>Tu mantel, <em>hablando.</em></h2>
+      <p class="lead">Cuéntale a la asistente de Caná para qué lo quieres, súbele una foto, un dibujo o tus iniciales, y mira cómo toma forma tu diseño.</p>
+    </div>
+    <div class="chat-grid">
+      <div class="chat rev">
+        <div class="chat-top"><div class="av">C</div><div><b>Asistente Caná</b><small id="chatModo">Te guía paso a paso</small></div><span class="badge" id="chatBadge" hidden>IA</span></div>
+        <div class="chat-log" id="chatLog" aria-live="polite"></div>
+        <div class="chat-chips" id="chatChips"></div>
+        <form class="chat-in" id="chatForm">
+          <label class="adj" for="chatFoto" title="Añadir una foto, un dibujo o un logo" aria-label="Añadir una foto, un dibujo o un logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.5l-8.4 8.4a5 5 0 0 1-7.1-7.1l8.4-8.4a3.3 3.3 0 0 1 4.7 4.7l-8.4 8.4a1.7 1.7 0 0 1-2.4-2.4l7.7-7.7"/></svg></label>
+          <input class="sr" type="file" id="chatFoto" accept="image/*">
+          <input type="text" id="chatTxt" placeholder="Escribe aquí…" aria-label="Tu mensaje" autocomplete="off">
+          <button type="submit" aria-label="Enviar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </form>
+      </div>
+      <div class="diseno rev">
+        <div class="diseno-marco"><canvas id="disenoCanvas" aria-label="Tu diseño"></canvas></div>
+        <dl class="ficha" id="ficha"></dl>
+        <div class="diseno-acc"><button class="btn btn-2" id="btnVer3D" type="button">Verlo en la mesa 3D</button><button class="btn btn-1" id="btnEncargarD" type="button">Encargar este diseño</button></div>
+      </div>
+    </div>
+    <div class="aplic" id="aplic" hidden>
+      <h3>Así lo puedes <em>usar</em></h3>
+      <div class="aplic-grid" id="aplicGrid"></div>
+      <div class="combina" id="combina"></div>
+    </div>
+  </div>
+</section>
+
+<div class="costura rev" aria-hidden="true"><svg viewBox="0 0 1200 26" preserveAspectRatio="none"><path d="M0 13 C 150 1, 300 25, 450 13 S 750 1, 900 13 S 1100 25, 1200 13"/></svg></div>
 <!-- LAS TELAS -->
 <div class="costura rev" aria-hidden="true"><svg viewBox="0 0 1200 26" preserveAspectRatio="none"><path d="M0 13 C 150 1, 300 25, 450 13 S 750 1, 900 13 S 1100 25, 1200 13"/></svg></div>
 <section class="sec telas" id="colecciones">
   <div class="wrap">
     <div class="sec-head rev">
-      <span class="cap-n" aria-hidden="true">I</span>
-      <span class="eyebrow">Capítulo I · Las telas</span>
+      <span class="cap-n" aria-hidden="true">II</span>
+      <span class="eyebrow">Capítulo II · Las telas</span>
       <h2>De lo esencial <em>a lo especial.</em></h2>
       <p class="lead">Lino, algodón y estampados con aspecto natural, en una paleta pensada para combinarse: crudo, terracota, salvia, azul y amarillo suave.</p>
     </div>
@@ -415,7 +508,7 @@ footer{padding:80px 0 40px;background:var(--crudo)}
 <section class="sec probador" id="probador">
   <div class="wrap pr-grid">
     <div class="rev sec-head" style="margin-bottom:0;max-width:none">
-      <span class="cap-n" aria-hidden="true">II</span><span class="eyebrow">Capítulo II · En tu casa</span>
+      <span class="cap-n" aria-hidden="true">III</span><span class="eyebrow">Capítulo III · En tu casa</span>
       <h2 style="margin:16px 0 18px">Pruébalo <em>en tu mesa.</em></h2>
       <p class="lead">Haz una foto de tu mesa y mira cómo queda vestida con Caná antes de encargarla.</p>
       <ol class="pasos">
@@ -476,8 +569,8 @@ footer{padding:80px 0 40px;background:var(--crudo)}
 <section class="sec" id="medida">
   <div class="wrap">
     <div class="sec-head rev">
-      <span class="cap-n" aria-hidden="true">III</span>
-      <span class="eyebrow">Capítulo III · A tu medida</span>
+      <span class="cap-n" aria-hidden="true">IV</span>
+      <span class="eyebrow">Capítulo IV · A tu medida</span>
       <h2>Tu mantel, <em>a la medida de tu mesa.</em></h2>
       <p class="lead">Dinos cómo es tu mesa y cuánto quieres que caiga el mantel. Calculamos la medida exacta y lo confeccionamos para ti.</p>
     </div>
@@ -508,8 +601,8 @@ footer{padding:80px 0 40px;background:var(--crudo)}
   <div class="wrap taller-grid">
     <div class="rev"><canvas id="tallerCanvas" aria-label="Detalle del remate de repulgo"></canvas></div>
     <div class="rev sec-head" style="margin-bottom:0;max-width:none">
-      <span class="cap-n" aria-hidden="true">IV</span>
-      <span class="eyebrow">Capítulo IV · El taller</span>
+      <span class="cap-n" aria-hidden="true">V</span>
+      <span class="eyebrow">Capítulo V · El taller</span>
       <h2 style="margin:16px 0 18px">El valor <em>del acabado.</em></h2>
       <p class="lead">El repulgo es el remate que cierra y abraza el borde del tejido con una puntada apretada. Es la firma de Caná: fino para los tejidos más ligeros, grueso y de cordoncillo para los manteles con carácter.</p>
       <div style="display:flex;gap:16px;flex-wrap:wrap;margin-top:26px;align-items:center">
@@ -530,8 +623,8 @@ footer{padding:80px 0 40px;background:var(--crudo)}
 <section class="sec" id="packaging">
   <div class="wrap">
     <div class="sec-head rev">
-      <span class="cap-n" aria-hidden="true">V</span>
-      <span class="eyebrow">Capítulo V · El regalo</span>
+      <span class="cap-n" aria-hidden="true">VI</span>
+      <span class="eyebrow">Capítulo VI · El regalo</span>
       <h2>El placer de <em>recibir Caná.</em></h2>
       <p class="lead">Cajas, papel, etiquetas y cintas coordinadas. Una presentación cuidada tanto para el día a día como para regalar.</p>
     </div>
@@ -560,8 +653,8 @@ footer{padding:80px 0 40px;background:var(--crudo)}
 <section class="sec pro" id="profesional">
   <div class="wrap" style="position:relative">
     <div class="sec-head rev" style="margin-bottom:0">
-      <span class="cap-n" aria-hidden="true">VI</span>
-      <span class="eyebrow">Capítulo VI · Profesionales</span>
+      <span class="cap-n" aria-hidden="true">VII</span>
+      <span class="eyebrow">Capítulo VII · Profesionales</span>
       <h2>Para espacios <em>especiales.</em></h2>
       <p class="lead">Mantelería coordinada para quien recibe a muchos a la vez y quiere que cada mesa cuente algo.</p>
     </div>
@@ -588,7 +681,7 @@ footer{padding:80px 0 40px;background:var(--crudo)}
   </div>
 </footer>
 
-<a class="btn btn-1 flota" id="flota" href="#probador"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l1.6-2.2h6.8L17 8h3v11H4z"/><circle cx="12" cy="13.2" r="3.4"/></svg>Pruébalo en tu mesa</a>
+<a class="btn btn-1 flota" id="flota" href="#disena"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg>Diseña tu mantel</a>
 
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTit">
   <div class="modal-c">
@@ -719,7 +812,7 @@ const patCache = new WeakMap();
 function pat(ctx, id) { let m = patCache.get(ctx); if (!m) { m = {}; patCache.set(ctx, m); } if (!m[id]) m[id] = ctx.createPattern(tex(id), 'repeat'); return m[id]; }
 
 /* ---------- estado compartido ---------- */
-const S = { fabric: 'mediterranea', repulgo: 'terracota', napkin: 'salvia', forma: 'rect', largo: 200, ancho: 100, diam: 120, caida: 25 };
+const S = { fabric: 'mediterranea', repulgo: 'terracota', napkin: 'salvia', forma: 'rect', largo: 200, ancho: 100, diam: 120, caida: 25, pieza: 'mantel', ocasion: '', cantidad: 6, motivo: null };
 const subs = [];
 function set(patch, from) { Object.assign(S, patch); subs.forEach(fn => fn(patch, from)); }
 function on(fn) { subs.push(fn); }
@@ -1681,6 +1774,404 @@ const taller = (() => {
   return { draw };
 })();
 
+/* ---------- CAPÍTULO I: diseña tu mantel hablando ---------- */
+/* motivos: fotos, dibujos, logos o iniciales que la clienta quiere en su mantel */
+function prepImagen(src) {
+  const max = 520, sc = Math.min(1, max / Math.max(src.width, src.height)), w = Math.max(1, Math.round(src.width * sc)), h = Math.max(1, Math.round(src.height * sc));
+  const c = cv(w, h), x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(src, 0, 0, w, h);
+  const img = x.getImageData(0, 0, w, h), d = img.data;
+  // ¿fondo claro? (logos y dibujos sobre papel) → se quita
+  let s = 0, n = 0; const lum = i => .2126 * d[i] + .7152 * d[i + 1] + .0722 * d[i + 2];
+  for (let X = 0; X < w; X++) { s += lum(X * 4) + lum(((h - 1) * w + X) * 4); n += 2; }
+  for (let Y = 0; Y < h; Y++) { s += lum(Y * w * 4) + lum((Y * w + w - 1) * 4); n += 2; }
+  const recorta = s / n > 222;
+  if (recorta) for (let i = 0; i < d.length; i += 4) { const l = lum(i); if (l > 232) d[i + 3] = 0; else if (l > 205) d[i + 3] = Math.round(255 * (232 - l) / 27); }
+  x.putImageData(img, 0, 0);
+  return { est: c, bor: bordado(c), w, h, recorta };
+}
+function bordado(c) {
+  const w = c.width, h = c.height, o = cv(w, h), x = o.getContext('2d', { willReadFrequently: true });
+  x.drawImage(c, 0, 0); const img = x.getImageData(0, 0, w, h), d = img.data;
+  for (let i = 0; i < d.length; i += 4) for (let k = 0; k < 3; k++) d[i + k] = Math.round(d[i + k] / 51) * 51; // pocos colores, como hilos
+  x.putImageData(img, 0, 0);
+  x.globalCompositeOperation = 'source-atop'; x.lineWidth = Math.max(1, w / 260);
+  for (let k = -h; k < w; k += Math.max(2.5, w / 150)) { x.strokeStyle = 'rgba(255,255,255,.2)'; x.beginPath(); x.moveTo(k, 0); x.lineTo(k + h * .6, h); x.stroke(); x.strokeStyle = 'rgba(0,0,0,.14)'; x.beginPath(); x.moveTo(k + 1.2, 0); x.lineTo(k + 1.2 + h * .6, h); x.stroke(); }
+  return o;
+}
+function hiloIniciales() { return S.repulgo === 'crudo' ? '#5E2F20' : shade(REP[S.repulgo].color, -.42); }
+function prepIniciales(texto, color) {
+  const c = cv(520, 300), x = c.getContext('2d');
+  x.fillStyle = color; x.font = 'italic 400 230px Fraunces, Georgia, serif'; x.textAlign = 'center'; x.textBaseline = 'middle';
+  x.fillText(texto, 260, 160);
+  return { est: c, bor: bordado(c), w: 520, h: 300, recorta: true };
+}
+function pinta(x, m, cx, cy, size, rot) {
+  const M = m.M, src = m.tecnica === 'estampado' ? M.est : M.bor, k = size / Math.max(M.w, M.h), w = M.w * k, h = M.h * k;
+  x.save(); x.translate(cx, cy); x.rotate(rot || 0);
+  if (m.tecnica === 'estampado') { x.globalCompositeOperation = 'multiply'; x.globalAlpha = .94; x.drawImage(src, -w / 2, -h / 2, w, h); }
+  else { x.shadowColor = 'rgba(30,15,5,.45)'; x.shadowBlur = Math.max(1, size / 90); x.shadowOffsetY = Math.max(.5, size / 160); x.drawImage(src, -w / 2, -h / 2, w, h); }
+  x.restore();
+}
+/* dónde va el motivo, en metros sobre la tela (origen: centro de la mesa) */
+function pintaMotivos(x, cx, cy, ppm, d, drop) {
+  const m = S.motivo; if (!m || !m.M || m.lugar === 'servilletas') return;
+  const L = d.round ? d.D : d.L, W = d.round ? d.D : d.W;
+  if (m.lugar === 'centro') { pinta(x, m, cx, cy, Math.min(L, W) * .4 * ppm, 0); return; }
+  if (m.lugar === 'esquinas') {
+    const sz = .24 * ppm;
+    if (d.round) { for (let k = 0; k < 4; k++) { const a = Math.PI / 4 + k * Math.PI / 2, r = (d.D / 2 - .17) * ppm; pinta(x, m, cx + Math.cos(a) * r, cy + Math.sin(a) * r, sz, 0); } }
+    else for (const sx of [-1, 1]) for (const sy of [-1, 1]) pinta(x, m, cx + sx * (L / 2 - .15) * ppm, cy + sy * (W / 2 - .15) * ppm, sz, 0);
+    return;
+  }
+  if (m.lugar === 'borde') {
+    const sz = Math.min(.12, drop * .62) * ppm, off = drop * .5;
+    if (d.round) { const R = (d.D / 2 + off) * ppm, n = Math.max(8, Math.round(Math.PI * d.D / .34)); for (let k = 0; k < n; k++) { const a = k / n * TAU; pinta(x, m, cx + Math.cos(a) * R, cy + Math.sin(a) * R, sz, a - Math.PI / 2); } return; }
+    const fila = (len, f) => { const n = Math.max(2, Math.round(len / .38)); for (let k = 0; k < n; k++) f(-len / 2 + (k + .5) * len / n); };
+    fila(L, t => { pinta(x, m, cx + t * ppm, cy + (W / 2 + off) * ppm, sz, 0); pinta(x, m, cx + t * ppm, cy - (W / 2 + off) * ppm, sz, Math.PI); });
+    fila(W, t => { pinta(x, m, cx - (L / 2 + off) * ppm, cy + t * ppm, sz, Math.PI / 2); pinta(x, m, cx + (L / 2 + off) * ppm, cy + t * ppm, sz, -Math.PI / 2); });
+  }
+}
+/* la tela entera del mantel 3D, con el motivo pintado donde toca */
+function telaCompleta(d, drop) {
+  const CL = d.round ? d.D + 2 * drop : d.L + 2 * drop, CW = d.round ? CL : d.W + 2 * drop;
+  const ppm = Math.min(760, 2048 / Math.max(CL, CW)), W = Math.round(CL * ppm), H = Math.round(CW * ppm), c = cv(W, H), x = c.getContext('2d');
+  const s = (TILE_CM / 100 * ppm) / TEX; x.save(); x.scale(s, s); x.fillStyle = x.createPattern(tex(S.fabric), 'repeat'); x.fillRect(0, 0, W / s + 2, H / s + 2); x.restore();
+  pintaMotivos(x, W / 2, H / 2, ppm, d, drop);
+  return c;
+}
+
+/* ficha y dibujo de «Tu diseño» */
+const PIEZAS = { mantel: 'Mantel', servilletas: 'Servilletas', individuales: 'Individuales', conjunto: 'Mantel y servilletas' };
+const LUGARES = { centro: 'en el centro', esquinas: 'en las esquinas', borde: 'por el borde', servilletas: 'en las servilletas' };
+function medidaMantel() { const r = S.forma === 'round', L = r ? S.diam : S.largo, A = r ? S.diam : (S.forma === 'cuad' ? S.largo : S.ancho), c = S.caida; return r ? `⌀ ${L + 2 * c} cm` : `${L + 2 * c} × ${A + 2 * c} cm`; }
+function textoMotivo() { const m = S.motivo; if (!m || !m.M) return 'Sin personalizar'; const pl = m.tipo === 'iniciales'; const que = pl ? `Iniciales «${m.texto}»` : 'Tu imagen'; const tec = m.tecnica === 'estampado' ? (pl ? 'estampadas' : 'estampada') : (pl ? 'bordadas' : 'bordada'); return `${que} ${tec} ${LUGARES[m.lugar] || ''}`.trim(); }
+function fichaDiseno() {
+  const filas = [['Pieza', PIEZAS[S.pieza]]];
+  if (S.pieza !== 'servilletas' && S.pieza !== 'individuales') filas.push(['Tela', FAB[S.fabric].nombre], ['Medida', medidaMantel()], ['Caída', S.caida + ' cm']);
+  else filas.push(['Tela', S.pieza === 'servilletas' ? NAP[S.napkin].nombre : FAB[S.fabric].nombre], ['Cantidad', String(S.cantidad)]);
+  filas.push(['Repulgo', REP[S.repulgo].nombre], ['Personalización', textoMotivo()]);
+  if (S.pieza === 'conjunto') filas.push(['Servilletas', `${S.cantidad} en ${NAP[S.napkin].nombre.toLowerCase()}`]);
+  if (S.ocasion) filas.push(['Para', S.ocasion]);
+  return filas;
+}
+function drawDiseno() {
+  const cnv = $('#disenoCanvas'); if (!cnv) return;
+  const r = cnv.getBoundingClientRect(), W = r.width || 520, H = r.height || 420;
+  cnv.width = Math.round(W * DPR); cnv.height = Math.round(H * DPR);
+  const x = cnv.getContext('2d'); x.setTransform(DPR, 0, 0, DPR, 0, 0);
+  const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#EFE5D6'); g.addColorStop(1, '#E4D6C3'); x.fillStyle = g; x.fillRect(0, 0, W, H);
+  x.strokeStyle = 'rgba(58,44,36,.05)'; x.lineWidth = 1; for (let i = 0; i < W; i += 22) { x.beginPath(); x.moveTo(i, 0); x.lineTo(i, H); x.stroke(); } for (let i = 0; i < H; i += 22) { x.beginPath(); x.moveTo(0, i); x.lineTo(W, i); x.stroke(); }
+  const conMantel = S.pieza === 'mantel' || S.pieza === 'conjunto';
+  const servis = S.pieza === 'servilletas' ? 4 : S.pieza === 'conjunto' ? 2 : 0, indiv = S.pieza === 'individuales';
+  const rc = REP[S.repulgo].color;
+  const sombra = (f) => { const OFF = W + 800; x.save(); x.shadowColor = 'rgba(60,35,18,.32)'; x.shadowBlur = 22 * DPR; x.shadowOffsetX = OFF * DPR; x.shadowOffsetY = 10 * DPR; x.fillStyle = '#000'; x.translate(-OFF, 0); f(); x.fill(); x.restore(); };
+  if (conMantel) {
+    const d = S.forma === 'round' ? { round: true, D: S.diam / 100 } : { round: false, L: S.largo / 100, W: (S.forma === 'cuad' ? S.largo : S.ancho) / 100 }, drop = S.caida / 100;
+    const CL = d.round ? d.D + 2 * drop : d.L + 2 * drop, CW = d.round ? CL : d.W + 2 * drop;
+    const areaW = servis ? W * .66 : W * .9, ppm = Math.min((areaW - 30) / CL, (H - 70) / CW), cx = (servis ? W * .36 : W / 2), cy = H / 2 + 8;
+    const w = CL * ppm, h = CW * ppm;
+    const forma = () => { x.beginPath(); if (d.round) x.arc(cx, cy, w / 2, 0, TAU); else x.rect(cx - w / 2, cy - h / 2, w, h); };
+    sombra(forma);
+    x.save(); forma(); x.clip();
+    const s = (TILE_CM / 100 * ppm) / TEX; x.save(); x.translate(cx - w / 2, cy - h / 2); x.scale(s, s); x.fillStyle = pat(x, S.fabric); x.fillRect(0, 0, w / s + 2, h / s + 2); x.restore();
+    pintaMotivos(x, cx, cy, ppm, d, drop);
+    x.restore();
+    const pts = []; if (d.round) for (let i = 0; i < 120; i++) { const a = i / 120 * TAU; pts.push([cx + Math.cos(a) * (w / 2 - 2), cy + Math.sin(a) * (w / 2 - 2)]); } else for (const [a, b] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) pts.push([cx + a * (w / 2 - 2), cy + b * (h / 2 - 2)]);
+    drawRepulgo(x, pts, rc, 4, true);
+    x.save(); x.strokeStyle = 'rgba(58,44,36,.45)'; x.setLineDash([5, 5]); x.lineWidth = 1.2; x.beginPath(); if (d.round) x.arc(cx, cy, d.D / 2 * ppm, 0, TAU); else x.rect(cx - d.L / 2 * ppm, cy - d.W / 2 * ppm, d.L * ppm, d.W * ppm); x.stroke(); x.restore();
+    x.fillStyle = '#A65A3F'; x.font = '500 12px Jost, system-ui, sans-serif'; x.textAlign = 'center'; x.fillText(medidaMantel(), cx, cy - h / 2 - 12);
+  }
+  const servilleta = (sx, sy, sz, rot, conMotivo) => {
+    x.save(); x.translate(sx, sy); x.rotate(rot);
+    const f = () => { x.beginPath(); x.rect(-sz / 2, -sz / 2, sz, sz); };
+    sombra(() => { x.beginPath(); x.rect(sx - sz / 2, sy - sz / 2, sz, sz); });
+    x.fillStyle = NAP[S.napkin].color; f(); x.fill();
+    const gg = x.createLinearGradient(-sz / 2, 0, sz / 2, 0); gg.addColorStop(0, 'rgba(255,255,255,.12)'); gg.addColorStop(.5, 'rgba(0,0,0,0)'); gg.addColorStop(.52, 'rgba(0,0,0,.08)'); gg.addColorStop(1, 'rgba(0,0,0,.02)'); x.fillStyle = gg; f(); x.fill();
+    drawRepulgo(x, [[-sz / 2 + 2, -sz / 2 + 2], [sz / 2 - 2, -sz / 2 + 2], [sz / 2 - 2, sz / 2 - 2], [-sz / 2 + 2, sz / 2 - 2]], rc, 3, true);
+    if (conMotivo && S.motivo && S.motivo.M) pinta(x, S.motivo, sz * .26, sz * .26, sz * .3, 0);
+    x.restore();
+  };
+  const enServ = S.motivo && S.motivo.M && (S.motivo.lugar === 'servilletas' || !conMantel);
+  if (servis === 2) { const sz = Math.min(W * .22, H * .3); servilleta(W * .83, H * .34, sz, -.08, enServ); servilleta(W * .83, H * .68, sz, .06, enServ); }
+  if (servis === 4) { const sz = Math.min(W * .3, H * .36); [[.3, .3], [.7, .3], [.3, .72], [.7, .72]].forEach(([a, b], i) => servilleta(W * a, H * b, sz, (i % 2 ? .05 : -.05), enServ)); }
+  if (indiv) {
+    const iw = W * .38, ih = iw * 33 / 45;
+    [[.28, .5, -.05], [.72, .5, .05]].forEach(([a, b, rt]) => {
+      x.save(); x.translate(W * a, H * b); x.rotate(rt);
+      sombra(() => { x.beginPath(); x.rect(W * a - iw / 2, H * b - ih / 2, iw, ih); });
+      x.save(); x.beginPath(); x.rect(-iw / 2, -ih / 2, iw, ih); x.clip(); const s = .3; x.scale(s, s); x.fillStyle = pat(x, S.fabric); x.fillRect(-iw / s, -ih / s, iw * 2 / s, ih * 2 / s); x.restore();
+      drawRepulgo(x, [[-iw / 2 + 2, -ih / 2 + 2], [iw / 2 - 2, -ih / 2 + 2], [iw / 2 - 2, ih / 2 - 2], [-iw / 2 + 2, ih / 2 - 2]], rc, 3.5, true);
+      if (S.motivo && S.motivo.M) pinta(x, S.motivo, iw * .32, ih * .26, ih * .32, 0);
+      x.restore();
+    });
+  }
+  const dl = $('#ficha'); if (dl) dl.innerHTML = fichaDiseno().map(([a, b]) => `<dt>${a}</dt><dd>${b.replace(/</g, '&lt;')}</dd>`).join('');
+}
+
+/* ideas de uso y combinaciones */
+const COMBINA = {
+  crudo: ['Servilletas terracota o salvia', 'Vajilla blanca o de barro', 'Ramas de olivo y lavanda'],
+  terracota: ['Servilletas crudo o salvia', 'Vajilla blanca', 'Ramas secas y naranjas'],
+  mediterranea: ['Servilletas azul pastel o crudo', 'Vajilla blanca y cristal', 'Limones y flores blancas'],
+  oliva: ['Servilletas crudo', 'Vajilla de barro', 'Ramas de olivo'],
+  brisa: ['Servilletas crudo o azul', 'Vajilla blanca con detalles azules', 'Flores blancas'],
+  vichy: ['Servilletas crudo o terracota', 'Vajilla blanca sencilla', 'Cestas de mimbre y fruta'],
+  jardin: ['Servilletas salvia o terracota', 'Vajilla blanca', 'Flores del campo'],
+  florecillas: ['Servilletas rosa empolvado o crudo', 'Vajilla en tonos pastel', 'Flores pequeñas en jarritas'],
+  mostaza: ['Servilletas crudo o salvia', 'Vajilla blanca', 'Girasoles y limones'],
+  salvia: ['Servilletas crudo o terracota', 'Vajilla de barro', 'Eucalipto'],
+  rosa: ['Servilletas crudo o terracota', 'Vajilla blanca', 'Peonías y rosas'],
+};
+const NAP_SUG = { crudo: ['terracota', 'salvia'], terracota: ['crudo', 'salvia'], mediterranea: ['azul', 'crudo'], oliva: ['crudo', 'salvia'], brisa: ['crudo', 'azul'], vichy: ['crudo', 'terracota'], jardin: ['salvia', 'terracota'], florecillas: ['crudo', 'mostaza'], mostaza: ['crudo', 'salvia'], salvia: ['crudo', 'terracota'], rosa: ['crudo', 'terracota'] };
+const USOS_BASE = [
+  { id: 'diario', titulo: 'Para cada día', idea: 'Desayunos y comidas de diario, con vajilla sencilla y pan recién hecho.' },
+  { id: 'cena', titulo: 'Una cena especial', idea: 'Velas, cristal y servilletas a juego: la mesa ya es el plan.' },
+  { id: 'jardin', titulo: 'En el jardín', idea: 'En la terraza o bajo un árbol, con limones, flores del campo y jarras de agua.' },
+  { id: 'regalo', titulo: 'Para regalar', idea: 'En su caja Caná con cinta coordinada, listo para dar.' },
+];
+function drawUso(cnv, id) {
+  const r = cnv.getBoundingClientRect(), W = r.width || 260, H = r.height || 200;
+  cnv.width = Math.round(W * DPR); cnv.height = Math.round(H * DPR);
+  const x = cnv.getContext('2d'); x.setTransform(DPR, 0, 0, DPR, 0, 0);
+  const s = .3; x.save(); x.rotate(-.05); x.scale(s, s); x.fillStyle = pat(x, S.fabric); x.fillRect(-60, -60, (W + 120) / s, (H + 120) / s); x.restore();
+  if (S.motivo && S.motivo.M && S.motivo.lugar !== 'servilletas') pinta(x, S.motivo, W * .5, H * .5, Math.min(W, H) * .32, 0);
+  const plato = (px, py, rr) => { x.save(); x.shadowColor = 'rgba(60,35,18,.3)'; x.shadowBlur = 10; x.shadowOffsetY = 4; const g = x.createRadialGradient(px - rr * .3, py - rr * .3, 2, px, py, rr); g.addColorStop(0, '#FBF7F0'); g.addColorStop(1, '#E2D6C4'); x.fillStyle = g; x.beginPath(); x.arc(px, py, rr, 0, TAU); x.fill(); x.restore(); x.fillStyle = 'rgba(230,220,205,.9)'; x.beginPath(); x.arc(px, py, rr * .68, 0, TAU); x.fill(); };
+  const serv = (px, py, sz, rt) => { x.save(); x.translate(px, py); x.rotate(rt); x.shadowColor = 'rgba(60,35,18,.25)'; x.shadowBlur = 6; x.fillStyle = NAP[S.napkin].color; x.fillRect(-sz / 3, -sz / 2, sz * .66, sz); x.restore(); };
+  const vela = (px, py) => { x.fillStyle = '#F4EBDD'; x.beginPath(); x.arc(px, py, 7, 0, TAU); x.fill(); const g = x.createRadialGradient(px, py, 1, px, py, 26); g.addColorStop(0, 'rgba(255,214,140,.9)'); g.addColorStop(1, 'rgba(255,170,90,0)'); x.fillStyle = g; x.beginPath(); x.arc(px, py, 26, 0, TAU); x.fill(); };
+  const limon = (px, py) => { x.save(); x.shadowColor = 'rgba(60,35,18,.3)'; x.shadowBlur = 5; x.shadowOffsetY = 2; x.fillStyle = '#EBC640'; x.beginPath(); x.ellipse(px, py, 11, 8.5, .4, 0, TAU); x.fill(); x.restore(); leafShape(x, px - 9, py - 3, 14, 4, -2.6, '#5E7140'); };
+  if (id === 'diario') { plato(W * .26, H * .56, H * .19); plato(W * .74, H * .44, H * .19); serv(W * .26 + H * .27, H * .56, H * .28, .1); serv(W * .74 - H * .27, H * .44, H * .28, -.1); }
+  if (id === 'cena') { plato(W * .5, H * .55, H * .26); serv(W * .5, H * .55, H * .28, .5); vela(W * .2, H * .3); vela(W * .82, H * .28); vela(W * .78, H * .78); const g = x.createRadialGradient(W / 2, H / 2, H * .2, W / 2, H / 2, W * .7); g.addColorStop(0, 'rgba(40,20,10,0)'); g.addColorStop(1, 'rgba(40,20,10,.45)'); x.fillStyle = g; x.fillRect(0, 0, W, H); }
+  if (id === 'jardin') { limon(W * .3, H * .4); limon(W * .38, H * .52); limon(W * .7, H * .62); x.save(); x.globalCompositeOperation = 'multiply'; const rr = rng(3); x.fillStyle = 'rgba(40,55,25,.22)'; for (let i = 0; i < 14; i++) { x.save(); x.translate(W * rr(), H * rr() * .5); x.rotate(rr() * TAU); x.beginPath(); x.ellipse(0, 0, 26, 8, 0, 0, TAU); x.fill(); x.restore(); } x.restore(); }
+  if (id === 'regalo') { x.fillStyle = 'rgba(239,229,214,.9)'; x.fillRect(0, 0, W, H); x.save(); x.shadowColor = 'rgba(60,35,18,.35)'; x.shadowBlur = 16; x.shadowOffsetY = 8; x.fillStyle = '#F3EADB'; x.fillRect(W * .18, H * .18, W * .64, H * .64); x.restore(); x.save(); x.beginPath(); x.rect(W * .22, H * .22, W * .56, H * .56); x.clip(); x.scale(.3, .3); x.fillStyle = pat(x, S.fabric); x.fillRect(0, 0, W / .3, H / .3); x.restore(); x.fillStyle = '#8A9A78'; x.fillRect(W * .18, H * .46, W * .64, 10); x.fillRect(W * .56, H * .18, 10, H * .64); x.fillStyle = '#F4ECDF'; x.fillRect(W * .62, H * .62, 46, 22); x.fillStyle = '#3F4A2E'; x.font = 'italic 13px Fraunces, Georgia, serif'; x.textAlign = 'center'; x.fillText('Caná', W * .62 + 23, H * .62 + 15); }
+}
+function mostrarUsos(usos, combina) {
+  const box = $('#aplic'); box.hidden = false;
+  const lista = (usos && usos.length ? usos : USOS_BASE).slice(0, 4).map((u, i) => ({ id: USOS_BASE[i % 4].id, titulo: String(u.titulo || USOS_BASE[i % 4].titulo).slice(0, 40), idea: String(u.idea || USOS_BASE[i % 4].idea).slice(0, 160) }));
+  $('#aplicGrid').innerHTML = lista.map(u => `<figure class="uso"><canvas data-uso="${u.id}" aria-hidden="true"></canvas><figcaption><b></b><span></span></figcaption></figure>`).join('');
+  $$('#aplicGrid figure').forEach((f, i) => { $('b', f).textContent = lista[i].titulo; $('span', f).textContent = lista[i].idea; });
+  const comb = (combina && combina.length ? combina : COMBINA[S.fabric] || []).slice(0, 5).map(t => String(t).slice(0, 70));
+  $('#combina').innerHTML = '<b>Combina con</b>' + comb.map(() => '<span class="tag"></span>').join('');
+  $$('#combina .tag').forEach((t, i) => { t.textContent = comb[i]; });
+  requestAnimationFrame(() => $$('#aplicGrid canvas').forEach(c => drawUso(c, c.dataset.uso)));
+}
+
+/* el chat */
+const chat = (() => {
+  const log = $('#chatLog'), chipsBox = $('#chatChips'), form = $('#chatForm'), txt = $('#chatTxt'), foto = $('#chatFoto');
+  let modo = 'guiado', espera = null, ocupado = false, ia = null, turnos = [], fotoPend = null, empezado = false;
+  const baja = () => { log.scrollTop = log.scrollHeight; };
+  function burbuja(rol) { const el = document.createElement('div'); el.className = 'msg ' + rol; log.appendChild(el); baja(); return el; }
+  function escribiendo() { const el = burbuja('ella'); el.innerHTML = '<span class="puntos"><i></i><i></i><i></i></span>'; return el; }
+  function di(texto) {
+    return new Promise(res => {
+      const el = escribiendo();
+      setTimeout(() => { el.textContent = ''; if (RM) { el.textContent = texto; baja(); res(el); return; } let i = 0; const t = setInterval(() => { i += 3; el.textContent = texto.slice(0, i); baja(); if (i >= texto.length) { clearInterval(t); res(el); } }, 14); }, RM ? 0 : 450);
+    });
+  }
+  function tuMensaje(texto, img) {
+    const el = burbuja('tu');
+    if (img) { const c = cv(img.width, img.height), k = 160 / Math.max(img.width, img.height); c.width = Math.round(img.width * k * DPR); c.height = Math.round(img.height * k * DPR); c.style.width = Math.round(img.width * k) + 'px'; c.style.height = Math.round(img.height * k) + 'px'; c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); el.appendChild(c); }
+    if (texto) { const p = document.createElement('p'); p.textContent = texto; el.appendChild(p); }
+    baja();
+  }
+  function chips(lista) {
+    chipsBox.innerHTML = '';
+    for (const it of lista) {
+      const o = typeof it === 'string' ? { label: it, value: it } : it;
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'chipc';
+      if (o.fab) b.appendChild(swatch(o.fab, 40)); if (o.color) { const d = document.createElement('i'); d.style.background = o.color; b.appendChild(d); }
+      b.append(o.label); b.onclick = () => entrada({ texto: o.label, valor: o.value, chip: true }); chipsBox.appendChild(b);
+    }
+  }
+  function entrada(e) {
+    if (ocupado) return;
+    stopAuto();
+    if (!e.chip || e.texto) tuMensaje(e.texto, e.img);
+    chipsBox.innerHTML = '';
+    if (modo === 'ia') return turnoIA(e);
+    if (espera) { const f = espera; espera = null; f(e); } else cola.push(e);
+  }
+  form.addEventListener('submit', ev => { ev.preventDefault(); const t = txt.value.trim(); if (!t) return; txt.value = ''; entrada({ texto: t }); });
+  foto.addEventListener('change', async ev => {
+    const f = ev.target.files[0]; ev.target.value = ''; if (!f) return;
+    let src = null; try { src = await createImageBitmap(f, { imageOrientation: 'from-image' }); } catch (x) { try { src = await createImageBitmap(f); } catch (y) { src = null; } }
+    if (!src) { di('No he podido abrir esa imagen. Prueba con una foto en JPG o PNG.'); return; }
+    const c = cv(src.width, src.height); c.getContext('2d').drawImage(src, 0, 0);
+    fotoPend = { canvas: c, M: prepImagen(c) };
+    entrada({ texto: '', img: c, foto: fotoPend });
+  });
+  const cola = [];
+  const pedir = () => cola.length ? Promise.resolve(cola.shift()) : new Promise(res => { espera = res; });
+  /* entender lo que escribe */
+  const sinAcentos = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+  function busca(t, mapa) { const s = sinAcentos(t); for (const [k, ws] of Object.entries(mapa)) if (ws.some(w => s.includes(w))) return k; return null; }
+  const P_PIEZA = { conjunto: ['conjunto', 'los dos', 'ambos', 'y servilletas', 'todo'], servilletas: ['servillet'], individuales: ['individual', 'mantelito'], mantel: ['mantel'] };
+  const P_OCASION = { 'Cada día': ['diario', 'cada dia', 'dia a dia', 'casa', 'normal'], 'Celebraciones': ['celebra', 'navidad', 'cumple', 'boda', 'cena', 'fiesta', 'especial'], 'Jardín y terraza': ['jardin', 'terraza', 'campo', 'exterior', 'fuera', 'picnic'], 'Para regalar': ['regal'] };
+  const P_FORMA = { round: ['redond', 'circul'], cuad: ['cuadrad'], rect: ['rectang', 'alarg', 'larga'] };
+  const P_LUGAR = { centro: ['centro', 'medio'], esquinas: ['esquina'], borde: ['borde', 'alrededor', 'filo', 'caida'], servilletas: ['servillet'] };
+  const P_TEC = { bordado: ['bord', 'hilo'], estampado: ['estamp', 'impres', 'print'] };
+  const colorDe = t => busca(t, { terracota: ['terracota', 'teja', 'naranja'], salvia: ['salvia', 'verde'], azul: ['azul'], mostaza: ['mostaza', 'amarill'], granate: ['granate', 'rojo', 'burdeos'], crudo: ['crudo', 'blanco', 'beige', 'natural'] });
+  const telaDe = t => { const s = sinAcentos(t); const f = FABRICS.find(f => s.includes(sinAcentos(f.nombre)) || s.includes(f.id)); if (f) return f.id; return busca(t, { vichy: ['cuadro', 'vichy'], mediterranea: ['raya'], jardin: ['flor', 'estampad'], crudo: ['crudo', 'lino', 'liso'], terracota: ['terracota'], rosa: ['rosa'], mostaza: ['amarill', 'mostaza'], salvia: ['verde', 'salvia'], brisa: ['azul'] }); };
+  const medidas = t => { const m = sinAcentos(t).replace(',', '.').match(/(\d+(?:\.\d+)?)\s*(m|cm)?\s*(?:x|por|\*)\s*(\d+(?:\.\d+)?)\s*(m|cm)?/); if (m) { let a = +m[1], b = +m[3]; if (a < 10) a *= 100; if (b < 10) b *= 100; return [Math.round(a), Math.round(b)]; } const u = sinAcentos(t).replace(',', '.').match(/(\d+(?:\.\d+)?)\s*(m|cm|metros?)?/); if (u) { let a = +u[1]; if (a < 10) a *= 100; return [Math.round(a)]; } return null; };
+  async function elige(pregunta, opciones, parse, ayuda) {
+    if (pregunta) await di(pregunta);
+    for (; ;) {
+      chips(opciones); const e = await pedir();
+      if (e.foto) { const r = parse(e); if (r != null) return r; await di('¡Me la guardo para luego! Primero cuéntame esto.'); continue; }
+      const r = parse(e); if (r != null) return r;
+      await di(ayuda || 'No te he entendido del todo. Elige una de las opciones o dímelo con otras palabras.');
+    }
+  }
+  const SUG_TELA = { 'Cada día': ['crudo', 'oliva', 'vichy'], 'Celebraciones': ['terracota', 'jardin', 'mediterranea'], 'Jardín y terraza': ['vichy', 'mediterranea', 'florecillas'], 'Para regalar': ['crudo', 'brisa', 'rosa'] };
+  async function guiado() {
+    const pieza = await elige(null, [{ label: 'Un mantel', value: 'mantel' }, { label: 'Servilletas', value: 'servilletas' }, { label: 'Individuales', value: 'individuales' }, { label: 'Mantel y servilletas', value: 'conjunto' }], e => e.valor || busca(e.texto || '', P_PIEZA));
+    set({ pieza }, 'chat');
+    const ocasion = await elige('¡Qué ilusión! ¿Para qué lo quieres sobre todo?', ['Cada día', 'Celebraciones', 'Jardín y terraza', 'Para regalar'], e => e.valor || busca(e.texto || '', P_OCASION));
+    set({ ocasion }, 'chat');
+    if (pieza === 'mantel' || pieza === 'conjunto') {
+      const forma = await elige('Hablemos de tu mesa. ¿Qué forma tiene?', [{ label: 'Rectangular', value: 'rect' }, { label: 'Redonda', value: 'round' }, { label: 'Cuadrada', value: 'cuad' }], e => e.valor || busca(e.texto || '', P_FORMA));
+      set({ forma }, 'chat');
+      const pide = forma === 'round' ? '¿Cuánto mide de diámetro? Escríbelo (por ejemplo, 120 cm) o dime para cuántas personas es.' : forma === 'cuad' ? '¿Cuánto mide de lado? Escríbelo (por ejemplo, 90 cm) o dime para cuántas personas es.' : '¿Cuánto mide? Escribe el largo por el ancho (por ejemplo, 200 x 100) o dime para cuántas personas es.';
+      const TAM = { rect: { 4: { largo: 140, ancho: 80 }, 6: { largo: 180, ancho: 90 }, 8: { largo: 220, ancho: 100 } }, cuad: { 4: { largo: 90 }, 6: { largo: 120 }, 8: { largo: 150 } }, round: { 4: { diam: 100 }, 6: { diam: 130 }, 8: { diam: 160 } } };
+      const med = await elige(pide, ['Para 4', 'Para 6', 'Para 8'], e => {
+        const t = e.texto || ''; const p = sinAcentos(t).match(/para\s*(\d+)/) || (/^\s*(4|6|8)\s*(personas)?\s*$/.test(t) ? [0, t.trim()[0]] : null);
+        if (p && TAM[forma][p[1]]) return TAM[forma][p[1]];
+        const m = medidas(t); if (!m) return null;
+        if (forma === 'round') return { diam: clamp(m[0], 60, 180) };
+        if (forma === 'cuad') return { largo: clamp(m[0], 70, 180) };
+        return m.length > 1 ? { largo: clamp(Math.max(...m), 70, 320), ancho: clamp(Math.min(...m), 60, 140) } : null;
+      }, 'Escríbeme las medidas con números, por ejemplo «200 x 100», o elige para cuántas personas.');
+      set(med, 'chat');
+      const caida = await elige(`Perfecto: tu mantel medirá ${medidaMantel()} con una caída clásica. ¿Cuánto quieres que caiga por los lados?`, [{ label: 'Corta · 20 cm', value: 20 }, { label: 'Clásica · 25 cm', value: 25 }, { label: 'Elegante · 35 cm', value: 35 }, { label: 'Hasta el suelo', value: 72 }], e => e.valor != null ? e.valor : (() => { const s = sinAcentos(e.texto || ''); if (s.includes('suelo')) return 72; if (s.includes('elegante')) return 35; if (s.includes('corta')) return 20; if (s.includes('clasic')) return 25; const m = medidas(s); return m ? clamp(m[0], 10, 80) : null; })());
+      set({ caida }, 'chat');
+    } else {
+      const n = await elige('¿Cuántas necesitas?', ['4', '6', '8', '12'], e => { const m = (e.texto || '').match(/\d+/); return m ? clamp(+m[0], 1, 48) : null; });
+      set({ cantidad: n }, 'chat');
+    }
+    const sug = SUG_TELA[ocasion] || ['crudo', 'mediterranea', 'jardin'];
+    const tela = await elige(`Para ${ocasion.toLowerCase()} te propongo estas tres telas. Toca una y la verás en tu diseño.`, sug.map(id => ({ label: FAB[id].nombre, value: id, fab: id })).concat([{ label: 'Ver todas', value: '_todas' }]), e => {
+      if (e.valor === '_todas') return '_todas'; return e.valor || telaDe(e.texto || '');
+    });
+    let telaId = tela;
+    if (tela === '_todas') telaId = await elige('Estas son todas las telas de Caná:', FABRICS.map(f => ({ label: f.nombre, value: f.id, fab: f.id })), e => e.valor || telaDe(e.texto || ''));
+    set({ fabric: telaId, repulgo: FAB[telaId].rep }, 'chat');
+    const col = COLS.find(c => c.id === FAB[telaId].col);
+    const rep = await elige(`${FAB[telaId].nombre}, de la colección ${col.nombre}: ${col.desc.charAt(0).toLowerCase() + col.desc.slice(1)} ¿De qué color quieres el repulgo, el remate del borde? Te recomiendo ${REP[FAB[telaId].rep].nombre.toLowerCase()}.`, REPULGOS.map(r => ({ label: r.nombre, value: r.id, color: r.color })), e => e.valor || colorDe(e.texto || ''));
+    set({ repulgo: rep }, 'chat');
+    const pers = await elige('¿Quieres que lleve algo tuyo? Puedo añadir una foto, un dibujo o un logo, o tus iniciales.', [{ label: 'Subir una foto o dibujo', value: 'foto' }, { label: 'Mis iniciales', value: 'iniciales' }, { label: 'Sin personalizar', value: 'no' }], e => e.foto ? 'foto' : (e.valor || busca(e.texto || '', { foto: ['foto', 'dibujo', 'logo', 'imagen'], iniciales: ['inicial', 'letra', 'nombre'], no: ['no', 'sin', 'nada'] })));
+    if (pers === 'foto') {
+      let f = fotoPend;
+      if (!f) { await di('Tócame el clip, abajo a la izquierda, y elige la foto o el dibujo. Si es un logo o un dibujo sobre fondo blanco, quito el fondo yo.'); chips([]); for (; ;) { const e = await pedir(); if (e.foto) { f = e.foto; break; } await di('Cuando quieras, súbela con el clip.'); } }
+      fotoPend = null;
+      await di(f.M.recorta ? '¡Qué bonito! Le he quitado el fondo para que quede limpio sobre la tela.' : '¡Qué bonita! La pondré tal cual sobre la tela.');
+      const lugar = await elige('¿Dónde la ponemos?', (pieza === 'servilletas' || pieza === 'individuales') ? [{ label: 'En una esquina', value: 'servilletas' }] : [{ label: 'En el centro', value: 'centro' }, { label: 'En las esquinas', value: 'esquinas' }, { label: 'Por el borde', value: 'borde' }].concat(pieza === 'conjunto' ? [{ label: 'En las servilletas', value: 'servilletas' }] : []), e => e.valor || busca(e.texto || '', P_LUGAR));
+      const tecnica = await elige('¿Bordada o estampada? Bordada queda en relieve, con hilo; estampada se ve como un dibujo impreso en la tela.', [{ label: 'Bordada', value: 'bordado' }, { label: 'Estampada', value: 'estampado' }], e => e.valor || busca(e.texto || '', P_TEC));
+      set({ motivo: { tipo: 'foto', M: f.M, lugar, tecnica } }, 'chat');
+    } else if (pers === 'iniciales') {
+      const ini = await elige('Escríbeme las iniciales (hasta tres letras).', [], e => { const t = (e.texto || '').replace(/[^A-Za-zÁÉÍÓÚÑáéíóúñ&]/g, '').slice(0, 3).toUpperCase(); return t || null; });
+      const lugar = await elige(`«${ini}», precioso. ¿Dónde las bordamos?`, (pieza === 'servilletas' || pieza === 'individuales') ? [{ label: 'En una esquina', value: 'servilletas' }] : [{ label: 'En el centro', value: 'centro' }, { label: 'En las esquinas', value: 'esquinas' }, { label: 'Por el borde', value: 'borde' }].concat(pieza === 'conjunto' ? [{ label: 'En las servilletas', value: 'servilletas' }] : []), e => e.valor || busca(e.texto || '', P_LUGAR));
+      set({ motivo: { tipo: 'iniciales', texto: ini, M: prepIniciales(ini, hiloIniciales()), lugar, tecnica: 'bordado' } }, 'chat');
+    } else set({ motivo: null }, 'chat');
+    if (pieza === 'mantel' || pieza === 'conjunto') {
+      const sug2 = NAP_SUG[telaId] || ['crudo', 'salvia'];
+      const nap = await elige(pieza === 'conjunto' ? '¿De qué color hacemos las servilletas?' : '¿Le añadimos servilletas a juego? Con esta tela quedan muy bien así:', sug2.map(id => ({ label: NAP[id].nombre, value: id, color: NAP[id].color })).concat(pieza === 'conjunto' ? [] : [{ label: 'No, gracias', value: 'no' }]), e => e.valor || (() => { const s = sinAcentos(e.texto || ''); if (/^no\b/.test(s)) return 'no'; const c = colorDe(s); return c && NAP[c] ? c : (c === 'granate' ? 'terracota' : null); })());
+      if (nap !== 'no') { set({ napkin: nap, pieza: pieza === 'mantel' ? 'conjunto' : pieza }, 'chat'); }
+    } else if (pieza === 'servilletas') {
+      const nap = await elige('¿De qué color las quieres?', SERVILLETAS.map(n => ({ label: n.nombre, value: n.id, color: n.color })), e => e.valor || (() => { const c = colorDe(e.texto || ''); return c && NAP[c] ? c : null; })());
+      set({ napkin: nap }, 'chat');
+    }
+    await di('¡Listo! Aquí tienes tu diseño, cómo puedes usarlo y con qué combina. Puedes verlo también en la mesa 3D de arriba.');
+    mostrarUsos(null, null);
+    chips([{ label: 'Verlo en la mesa 3D', value: '3d' }, { label: 'Encargar este diseño', value: 'encargar' }, { label: 'Empezar otro diseño', value: 'otro' }]);
+    for (; ;) { const e = await pedir(); if (e.valor === '3d') { $('#inicio').scrollIntoView({ behavior: RM ? 'auto' : 'smooth' }); } else if (e.valor === 'encargar') $('#btnEncargarD').click(); else if (e.valor === 'otro') { set({ motivo: null }, 'chat'); $('#aplic').hidden = true; await di('¡Vamos con otro! ¿Qué quieres crear esta vez?'); return guiado(); } else await di('Si quieres cambiar algo, empieza otro diseño o toca las telas en la mesa 3D.'); chips([{ label: 'Verlo en la mesa 3D', value: '3d' }, { label: 'Encargar este diseño', value: 'encargar' }, { label: 'Empezar otro diseño', value: 'otro' }]); }
+  }
+
+  /* con la IA de Claude (dentro del visor de Claude) */
+  function estado() { return { pieza: S.pieza, ocasion: S.ocasion, forma: S.forma, largo: S.largo, ancho: S.ancho, diametro: S.diam, caida: S.caida, mantel_resultante: medidaMantel(), tela: S.fabric, repulgo: S.repulgo, servilletas: S.napkin, cantidad: S.cantidad, personalizacion: textoMotivo() }; }
+  function reglas() {
+    return `Eres la asistente de Caná, una marca española de mantelería de autor: manteles, servilletas e individuales hechos a medida y rematados con repulgo (un cordoncillo cosido en el borde). Hablas con una clienta en la web para diseñar su pieza. La web dibuja el diseño en directo a la derecha del chat, y también en una mesa 3D.
+
+Cómo hablas: en español de España, tuteando, cálida y breve (máximo 60 palabras por mensaje), una sola pregunta cada vez y con ejemplos concretos. No prometas plazos, precios ni lavados: eso lo confirma Caná al encargar.
+
+Lo que tienes que averiguar, más o menos en este orden: qué quiere (mantel, servilletas, individuales o mantel y servilletas), para qué ocasión, la forma y medidas de la mesa (o para cuántas personas), la caída, la tela, el color del repulgo, si quiere personalizarlo con una foto, un dibujo, un logo o sus iniciales (dónde y si bordado o estampado) y las servilletas a juego. En cuanto sepas algo, guárdalo con la herramienta configurar: así la clienta ve el cambio al momento. Cuando el diseño esté completo, llama a mostrar_resultado con 4 usos (titulo e idea) y 3 a 5 combinaciones (servilletas, vajilla, flores…) pensadas para su diseño, y despídete invitándola a verlo en la mesa 3D o a encargarlo.
+
+Telas (id: nombre, colección): ${FABRICS.map(f => `${f.id}: ${f.nombre}, ${COLS.find(c => c.id === f.col).nombre}`).join('; ')}.
+Repulgos: ${REPULGOS.map(r => r.id).join(', ')}. Servilletas (colores lisos): ${SERVILLETAS.map(n => n.id).join(', ')}.
+Medidas de mesa: rectangular largo 70-320 cm y ancho 60-140; cuadrada lado 70-180; redonda diámetro 60-180. Caída habitual: 20 corta, 25 clásica, 35 elegante, 72 hasta el suelo. Para 4 personas una mesa suele medir 140 x 80, para 6 unos 180 x 90 y para 8 unos 220 x 100.
+
+Si la clienta sube una imagen, la web ya la ha guardado: comenta lo que ves en ella en una frase y usa personalizar con tipo «foto» para colocarla. Las iniciales también se colocan con personalizar.
+
+Termina SIEMPRE tu mensaje con una última línea que empiece por «Opciones:» y lleve de 2 a 4 respuestas cortas que la clienta pueda tocar, separadas por « | ». Ejemplo: Opciones: Rectangular | Redonda | Cuadrada`;
+  }
+  const herramientas = () => [
+    { name: 'configurar', description: 'Guarda lo que ya sabes del diseño y lo dibuja en la web al momento. Pasa solo los campos que cambian. Devuelve el diseño completo tal como queda.', inputSchema: { type: 'object', properties: { pieza: { type: 'string', enum: ['mantel', 'servilletas', 'individuales', 'conjunto'] }, ocasion: { type: 'string' }, forma: { type: 'string', enum: ['rect', 'cuad', 'round'] }, largo: { type: 'number', description: 'cm' }, ancho: { type: 'number', description: 'cm' }, diametro: { type: 'number', description: 'cm' }, caida: { type: 'number', description: 'cm' }, tela: { type: 'string' }, repulgo: { type: 'string' }, servilletas: { type: 'string' }, cantidad: { type: 'number' } } }, execute: inp => { aplica(inp); return estado(); } },
+    { name: 'personalizar', description: 'Coloca en el diseño la última imagen que subió la clienta (tipo foto) o sus iniciales (tipo iniciales, hasta 3 letras), o quita la personalización (tipo ninguno). Devuelve el diseño.', inputSchema: { type: 'object', properties: { tipo: { type: 'string', enum: ['foto', 'iniciales', 'ninguno'] }, texto: { type: 'string' }, lugar: { type: 'string', enum: ['centro', 'esquinas', 'borde', 'servilletas'] }, tecnica: { type: 'string', enum: ['bordado', 'estampado'] } }, required: ['tipo'] }, execute: inp => { personaliza(inp); return estado(); } },
+    { name: 'mostrar_resultado', description: 'Cuando el diseño está completo: enseña bajo el chat 4 formas de usarlo y con qué combina. Devuelve «ok».', inputSchema: { type: 'object', properties: { usos: { type: 'array', items: { type: 'object', properties: { titulo: { type: 'string' }, idea: { type: 'string' } } } }, combina: { type: 'array', items: { type: 'string' } } }, required: ['usos', 'combina'] }, execute: inp => { mostrarUsos(Array.isArray(inp.usos) ? inp.usos : null, Array.isArray(inp.combina) ? inp.combina : null); return 'ok'; } },
+  ];
+  let ultimaFoto = null;
+  function aplica(inp) {
+    const p = {};
+    if (PIEZAS[inp.pieza]) p.pieza = inp.pieza;
+    if (inp.ocasion) p.ocasion = String(inp.ocasion).slice(0, 40);
+    if (['rect', 'cuad', 'round'].includes(inp.forma)) p.forma = inp.forma;
+    if (isFinite(+inp.largo) && +inp.largo > 0) p.largo = clamp(Math.round(+inp.largo), 70, 320);
+    if (isFinite(+inp.ancho) && +inp.ancho > 0) p.ancho = clamp(Math.round(+inp.ancho), 60, 140);
+    if (isFinite(+inp.diametro) && +inp.diametro > 0) p.diam = clamp(Math.round(+inp.diametro), 60, 180);
+    if (isFinite(+inp.caida) && +inp.caida > 0) p.caida = clamp(Math.round(+inp.caida), 10, 80);
+    if (FAB[inp.tela]) { p.fabric = inp.tela; if (!REP[inp.repulgo]) p.repulgo = FAB[inp.tela].rep; }
+    if (REP[inp.repulgo]) p.repulgo = inp.repulgo;
+    if (NAP[inp.servilletas]) p.napkin = inp.servilletas;
+    if (isFinite(+inp.cantidad) && +inp.cantidad > 0) p.cantidad = clamp(Math.round(+inp.cantidad), 1, 48);
+    if (Object.keys(p).length) set(p, 'chat');
+  }
+  function personaliza(inp) {
+    const lugar = LUGARES[inp.lugar] ? inp.lugar : 'centro', tecnica = inp.tecnica === 'estampado' ? 'estampado' : 'bordado';
+    if (inp.tipo === 'ninguno') { set({ motivo: null }, 'chat'); return; }
+    if (inp.tipo === 'iniciales') { const t = String(inp.texto || '').replace(/[^A-Za-zÁÉÍÓÚÑáéíóúñ&]/g, '').slice(0, 3).toUpperCase(); if (!t) throw new Error('Faltan las iniciales'); set({ motivo: { tipo: 'iniciales', texto: t, M: prepIniciales(t, hiloIniciales()), lugar, tecnica } }, 'chat'); return; }
+    if (!ultimaFoto) throw new Error('La clienta todavía no ha subido ninguna imagen');
+    set({ motivo: { tipo: 'foto', M: ultimaFoto.M, lugar, tecnica } }, 'chat');
+  }
+  async function turnoIA(e) {
+    if (e.foto) { ultimaFoto = e.foto; fotoPend = null; }
+    const contenido = (e.texto || '') + (e.foto ? '\n(La clienta ha subido esta imagen para su diseño. La web ya la tiene guardada.)' : '');
+    turnos.push({ role: 'user', content: `${contenido.trim() || '(imagen)'}\n\n[Diseño actual: ${JSON.stringify(estado())}]` });
+    ocupado = true; form.classList.add('ocupado');
+    const el = escribiendo(); let visto = false;
+    const ctl = new AbortController();
+    try {
+      const opts = { modelTier: 'quick', tools: herramientas(), signal: ctl.signal, onText: ({ text }) => { visto = true; el.textContent = text.replace(/\n?Opciones:[^\n]*$/i, '').trim(); baja(); } };
+      if (e.foto && ia.images) opts.images = await new Promise(r => { const c = e.foto.canvas, k = Math.min(1, 1024 / Math.max(c.width, c.height)), o = cv(c.width * k, c.height * k); o.getContext('2d').drawImage(c, 0, 0, o.width, o.height); o.toBlob(b => r(b), 'image/jpeg', .85); });
+      const { text } = await ia.s([{ role: 'user', content: reglas() }, ...turnos.slice(-16)], opts);
+      const m = text.match(/Opciones:\s*([^\n]+)\s*$/i);
+      const limpio = text.replace(/\n?Opciones:[^\n]*$/i, '').trim();
+      el.textContent = limpio || '¡Hecho! Mira cómo queda a la derecha.';
+      turnos.push({ role: 'assistant', content: text });
+      chips(m ? m[1].split('|').map(s => s.trim()).filter(Boolean).slice(0, 4) : []);
+    } catch (err) {
+      if (!visto) el.remove();
+      turnos.pop();
+      modo = 'guiado'; $('#chatBadge').hidden = true; $('#chatModo').textContent = 'Te guía paso a paso';
+      await di(err && err.code === 'not_granted' ? 'Sin permiso para usar la IA, seguimos paso a paso. ¿Qué quieres crear?' : 'Ahora mismo no puedo pensar con la IA, así que seguimos paso a paso. ¿Qué quieres crear?');
+      ocupado = false; form.classList.remove('ocupado'); guiado(); return;
+    }
+    ocupado = false; form.classList.remove('ocupado'); baja();
+  }
+  async function empezar() {
+    if (empezado) return; empezado = true;
+    const av = await (async () => { try { if (!window.claude || typeof window.claude.use !== 'function') return null; const s = await Promise.race([window.claude.use('sample'), new Promise(r => setTimeout(() => r(null), 3000))]); if (!s) return null; const lim = s.limits ? await s.limits().catch(() => null) : null; return lim && lim.tools ? { s, images: !!lim.images } : null; } catch (x) { return null; } })();
+    if (av) { ia = av; modo = 'ia'; $('#chatBadge').hidden = false; $('#chatModo').textContent = 'Con inteligencia artificial'; }
+    await di('¡Hola! Soy la asistente de Caná. Vamos a diseñar juntas tu mantelería: te enseño ejemplos y tú eliges. ¿Qué te gustaría crear?');
+    if (modo === 'ia') chips(['Un mantel', 'Servilletas', 'Individuales', 'Mantel y servilletas']);
+    else guiado();
+  }
+  new IntersectionObserver(es => { if (es[0].isIntersecting) empezar(); }, { threshold: .25 }).observe(log);
+  on(p => { if (['fabric', 'repulgo', 'napkin', 'forma', 'largo', 'ancho', 'diam', 'caida', 'motivo', 'pieza', 'cantidad', 'ocasion'].some(k => k in p)) { drawDiseno(); if (!$('#aplic').hidden) $$('#aplicGrid canvas').forEach(c => drawUso(c, c.dataset.uso)); } });
+  new ResizeObserver(() => drawDiseno()).observe($('#disenoCanvas'));
+  $('#btnVer3D').onclick = () => $('#inicio').scrollIntoView({ behavior: RM ? 'auto' : 'smooth' });
+  $('#btnEncargarD').onclick = () => modal('Tu diseño', 'Encargar este diseño', '<dl>' + fichaDiseno().map(([a, b]) => `<dt>${a}</dt><dd>${b.replace(/</g, '&lt;')}</dd>`).join('') + '</dl>', 'Esta web es una maqueta: todavía no envía pedidos. Así es como llegaría tu diseño a Caná.');
+  return { empezar, estado: () => ({ modo, mensajes: log.children.length }) };
+})();
+
 /* ---------- PORTADA: la mesa en 3D ---------- */
 const mesa3d = (() => {
   const host = $('#escena3d'), canvas = $('#c3d');
@@ -1743,7 +2234,7 @@ const mesa3d = (() => {
       const CL = d.L + 2 * drop, CW = d.W + 2 * drop;
       const NX = Math.round(clamp(CL / .045, 30, 62)), NZ = Math.round(clamp(CW / .045, 20, 54));
       const id = (i, j) => j * (NX + 1) + i;
-      for (let j = 0; j <= NZ; j++) for (let i = 0; i <= NX; i++) { const x = -CL / 2 + i * CL / NX, z = -CW / 2 + j * CW / NZ; P.push(x, y0 + (r() - .5) * .004, z); UV.push((x + CL / 2) / tile, (z + CW / 2) / tile); }
+      for (let j = 0; j <= NZ; j++) for (let i = 0; i <= NX; i++) { const x = -CL / 2 + i * CL / NX, z = -CW / 2 + j * CW / NZ; P.push(x, y0 + (r() - .5) * .004, z); UV.push((x + CL / 2) / CL, (z + CW / 2) / CW); }
       for (let j = 0; j <= NZ; j++) for (let i = 0; i <= NX; i++) {
         if (i < NX) con(id(i, j), id(i + 1, j), 1);
         if (j < NZ) con(id(i, j), id(i, j + 1), 1);
@@ -1758,8 +2249,8 @@ const mesa3d = (() => {
     } else {
       const Rc = d.D / 2 + drop, NR = Math.round(clamp(Rc / .04, 14, 26)), NS = 88;
       const id = (k, s) => k === 0 ? 0 : 1 + (k - 1) * NS + ((s % NS) + NS) % NS;
-      P.push(0, y0, 0); UV.push(Rc / tile, Rc / tile);
-      for (let k = 1; k <= NR; k++) for (let s = 0; s < NS; s++) { const rr = k / NR * Rc, a = s / NS * TAU, x = Math.cos(a) * rr, z = Math.sin(a) * rr; P.push(x, y0 + (r() - .5) * .004, z); UV.push((x + Rc) / tile, (z + Rc) / tile); }
+      P.push(0, y0, 0); UV.push(.5, .5);
+      for (let k = 1; k <= NR; k++) for (let s = 0; s < NS; s++) { const rr = k / NR * Rc, a = s / NS * TAU, x = Math.cos(a) * rr, z = Math.sin(a) * rr; P.push(x, y0 + (r() - .5) * .004, z); UV.push((x + Rc) / (2 * Rc), (z + Rc) / (2 * Rc)); }
       for (let s = 0; s < NS; s++) { con(0, id(1, s), 1); I.push(0, id(1, s + 1), id(1, s)); }
       for (let k = 1; k <= NR; k++) for (let s = 0; s < NS; s++) {
         con(id(k, s), id(k, s + 1), 1);
@@ -1771,7 +2262,7 @@ const mesa3d = (() => {
     }
     const pos = new Float32Array(P), n = pos.length / 3, cons = new Float32Array(K), rest = new Float32Array(cons.length / 3);
     for (let k = 0; k < rest.length; k++) { const a = cons[k * 3] * 3, b = cons[k * 3 + 1] * 3; rest[k] = Math.hypot(pos[b] - pos[a], pos[b + 1] - pos[a + 1], pos[b + 2] - pos[a + 2]); }
-    return { d, n, pos, prev: pos.slice(), init: pos.slice(), uv: new Float32Array(UV), idx: new Uint32Array(I), cons, rest, hem, f: 0 };
+    return { d, drop, n, pos, prev: pos.slice(), init: pos.slice(), uv: new Float32Array(UV), idx: new Uint32Array(I), cons, rest, hem, f: 0 };
   }
   function relax(c) {
     const p = c.pos, k3 = c.cons, r = c.rest, m = r.length;
@@ -1883,7 +2374,7 @@ const mesa3d = (() => {
   function rebuild() {
     const d = dimsM();
     buildTable(d);
-    C = makeCloth(d, S.caida / 100);
+    C = makeCloth(d, S.caida / 100); setFabric();
     if (clothMesh) { scene.remove(clothMesh); clothMesh.geometry.dispose(); }
     const geo = new THREE.BufferGeometry();
     geo.setAttribute('position', new THREE.BufferAttribute(C.pos, 3).setUsage(THREE.DynamicDrawUsage));
@@ -1969,20 +2460,22 @@ const mesa3d = (() => {
     clothMat = new THREE.MeshPhysicalMaterial({ side: THREE.DoubleSide, roughness: .93, metalness: 0, sheen: .45, sheenRoughness: .85, sheenColor: new THREE.Color(0xfff1e2) });
     hemMat = new THREE.MeshStandardMaterial({ color: REP[S.repulgo].color, roughness: .6, map: canvasTex(cordCanvas()) });
     napMat = new THREE.MeshStandardMaterial({ color: NAP[S.napkin].color, roughness: .9 });
-    setFabric(S.fabric);
     rebuild();
     resize(); new ResizeObserver(resize).observe(host);
     new IntersectionObserver(es => { visible = es[0].isIntersecting; if (visible) kick(); }, { threshold: .02 }).observe(host);
     bindControls();
     ready = true; $('#cargando3d').style.display = 'none'; kick();
   }
-  function setFabric(id) {
+  function setFabric() {
+    if (!C) return;
     if (clothTex) clothTex.dispose();
-    clothTex = canvasTex(tex(id)); clothMat.map = clothTex; clothMat.needsUpdate = true;
+    clothTex = new THREE.CanvasTexture(telaCompleta(C.d, C.drop)); clothTex.flipY = false; clothTex.colorSpace = THREE.SRGBColorSpace; clothTex.anisotropy = R.capabilities.getMaxAnisotropy();
+    clothMat.map = clothTex; clothMat.needsUpdate = true;
   }
   on(patch => {
     if (!ready) return;
-    if ('fabric' in patch) { setFabric(S.fabric); redrop(); }
+    if ('fabric' in patch) { setFabric(); redrop(); }
+    else if ('motivo' in patch) setFabric();
     if ('repulgo' in patch) hemMat.color.set(REP[S.repulgo].color);
     if ('napkin' in patch) napMat.color.set(NAP[S.napkin].color);
     if (['forma', 'largo', 'ancho', 'diam', 'caida'].some(k => k in patch)) { clearTimeout(pend); pend = setTimeout(() => { rebuild(); kick(); }, 220); }
@@ -2027,7 +2520,7 @@ function buildDock() {
 function grano() { const c = cv(140, 140), x = c.getContext('2d'), img = x.createImageData(140, 140), r = rng(99); for (let i = 0; i < img.data.length; i += 4) { const v = 200 + r() * 55; img.data[i] = img.data[i + 1] = img.data[i + 2] = v; img.data[i + 3] = 40; } x.putImageData(img, 0, 0); try { document.body.style.setProperty('--grano', `url(${c.toDataURL()})`); } catch (e) { } }
 function cinta() { const t = ['Cada mesa, una historia', 'Mantelería de autor', 'Remate de repulgo', 'Confeccionada a tu medida', 'El arte de compartir', 'Lino, algodón y estampados']; const html = t.map(s => `<span>${s}</span>`).join(''); $('#cinta').innerHTML = html + html; }
 function reveal() { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12, rootMargin: '0px 0px -40px 0px' }); $$('.rev').forEach(el => io.observe(el)); }
-function navScroll() { const nav = $('#nav'), fl = $('#flota'), pr = $('#probador'); const f = () => { nav.classList.toggle('solida', scrollY > 30); const r = pr.getBoundingClientRect(); fl.classList.toggle('si', scrollY > innerHeight * .8 && (r.top > innerHeight || r.bottom < 0)); }; addEventListener('scroll', f, { passive: true }); f(); }
+function navScroll() { const nav = $('#nav'), fl = $('#flota'), pr = $('#disena'); const f = () => { nav.classList.toggle('solida', scrollY > 30); const r = pr.getBoundingClientRect(); fl.classList.toggle('si', scrollY > innerHeight * .8 && (r.top > innerHeight || r.bottom < 0)); }; addEventListener('scroll', f, { passive: true }); f(); }
 function cajas() { $$('canvas.relleno').forEach(c => { const draw = () => { const r = c.getBoundingClientRect(); const W = r.width || 230, H = r.height || 130; c.width = Math.round(W * DPR); c.height = Math.round(H * DPR); const x = c.getContext('2d'); x.setTransform(DPR, 0, 0, DPR, 0, 0); x.save(); x.scale(.3, .3); x.fillStyle = pat(x, c.dataset.fab); x.fillRect(0, 0, W / .3, H / .3); x.restore(); const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, 'rgba(255,255,255,.2)'); g.addColorStop(1, 'rgba(0,0,0,.2)'); x.fillStyle = g; x.fillRect(0, 0, W, H); x.fillStyle = 'rgba(255,255,255,.35)'; for (let i = 0; i < 5; i++) { x.beginPath(); x.moveTo(i * W / 4, 0); x.quadraticCurveTo(i * W / 4 + 30, H / 2, i * W / 4 - 10, H); x.lineTo(i * W / 4 + 8, H); x.quadraticCurveTo(i * W / 4 + 38, H / 2, i * W / 4 + 8, 0); x.fill(); } }; draw(); new ResizeObserver(draw).observe(c); }); }
 function modal(eye, tit, body, nota) { $('#modalEye').textContent = eye; $('#modalTit').textContent = tit; $('#modalBody').innerHTML = body; $('#modalNota').textContent = nota; $('#modal').classList.add('si'); $('#modalOk').focus(); }
 $('#modalOk').onclick = () => $('#modal').classList.remove('si');
@@ -2050,7 +2543,7 @@ cinta(); grano(); buildDock(); buildCols(); buildPiezas(); cajas(); reveal(); na
 mesa3d.init();
 const fontsReady = (document.fonts && document.fonts.ready) ? Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 1500))]) : Promise.resolve();
 fontsReady.then(() => { hero.resize(); taller.draw(); plano.draw(); setTimeout(startAuto, 6000); });
-window.__cana = { S, set, probador, mesa3d };
+window.__cana = { S, set, probador, mesa3d, chat };
 })();
 </script>
 </body>
