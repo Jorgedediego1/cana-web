@@ -1,0 +1,4 @@
+# GitHub Pages: la web es index.html e img/. No se publican las pruebas ni el README.
+exclude:
+  - pruebas
+  - README.md
