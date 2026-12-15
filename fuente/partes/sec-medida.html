@@ -1,0 +1,28 @@
+<section class="sec" id="medida">
+  <div class="wrap">
+    <div class="sec-head rev">
+      <span class="eyebrow">A tu medida</span>
+      <h2>Tu mantel, <em>a la medida de tu mesa.</em></h2>
+      <p class="lead">Dinos cómo es tu mesa y cuánto quieres que caiga el mantel, y te calculamos la medida exacta del mantel, las servilletas y los individuales.</p>
+    </div>
+    <div class="medida-grid">
+      <div class="panel rev">
+        <div class="campo"><div class="lbl">Forma de la mesa</div><div class="seg claro" id="mForma" role="group" aria-label="Forma de la mesa"></div></div>
+        <div class="campo" id="cLargo"><label for="mLargo">Largo <b><span id="vLargo"></span> cm</b></label><input type="range" id="mLargo" min="70" max="320" step="5"></div>
+        <div class="campo" id="cAncho"><label for="mAncho">Ancho <b><span id="vAncho"></span> cm</b></label><input type="range" id="mAncho" min="60" max="140" step="5"></div>
+        <div class="campo" id="cDiam" hidden><label for="mDiam">Diámetro <b><span id="vDiam"></span> cm</b></label><input type="range" id="mDiam" min="60" max="180" step="5"></div>
+        <div class="campo"><div class="lbl">Caída</div><div class="seg claro" id="mCaida" role="group" aria-label="Caída del mantel"></div></div>
+        <button class="btn btn-1" id="btnEncargar" type="button">Quiero este mantel</button>
+      </div>
+      <div class="resultado rev">
+        <div class="medida-num"><small>Tu mantel</small><span id="rMedida"></span></div>
+        <canvas id="planoCanvas" aria-label="Plano de tu mesa con el mantel"></canvas>
+        <div class="sugiere">
+          <div><b id="rCom"></b><span>comensales</span></div>
+          <div><b id="rServ"></b><span>servilletas de 45 × 45</span></div>
+          <div><b id="rInd"></b><span>individuales de 45 × 33</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

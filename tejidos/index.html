@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tejidos · Caná Atelier</title>
+<meta name="description" content="Lino, rayas, cuadros y estampados en los colores de Caná Atelier: marfil, ocre, verde salvia, azul empolvado, terracota suave y amarillo mantequilla.">
+<link rel="canonical" href="https://ateliercana.com/tejidos/">
+<meta property="og:title" content="Tejidos · Caná Atelier">
+<meta property="og:description" content="Lino, rayas, cuadros y estampados en los colores de Caná Atelier: marfil, ocre, verde salvia, azul empolvado, terracota suave y amarillo mantequilla.">
+<meta property="og:image" content="https://ateliercana.com/img/portada.jpg">
+<meta property="og:image:width" content="1672">
+<meta property="og:image:height" content="941">
+<meta property="og:url" content="https://ateliercana.com/tejidos/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F5F0E6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23F5F0E6'/%3E%3Ctext x='32' y='46' text-anchor='middle' font-family='Times New Roman,serif' font-size='44' fill='%23BE9A58'%3EC%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Caslon+Text:wght@400;700&family=Jost:wght@300..500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/cana.css?v=113413f110">
+</head>
+<body data-pagina="tejidos">
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="marca" href="/" aria-label="Caná Atelier, inicio"><b>Caná</b><span class="at">atelier</span><span class="lema">EL ARTE DE COMPARTIR</span></a>
+    <nav aria-label="Principal">
+      <ul>
+        <li><a href="/historia/">Nuestra historia</a></li>
+        <li><a aria-current="page" href="/tejidos/">Tejidos</a></li>
+        <li><a href="/a-medida/">A tu medida</a></li>
+        <li><a href="/key-biscayne/">Key Biscayne</a></li>
+        <li><a href="/profesionales/">Profesionales</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-1" href="/disena/">Diseña tu mesa</a>
+    <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menuMovil" aria-label="Abrir el menú"><span></span><span></span></button>
+  </div>
+</header>
+<div class="menu-movil" id="menuMovil" hidden>
+  <a href="/historia/">Nuestra historia</a>
+  <a href="/disena/">Diseña tu mesa en 3D</a>
+  <a aria-current="page" href="/tejidos/">Tejidos</a>
+  <a href="/a-medida/#probador">Pruébalo en tu mesa</a>
+  <a href="/a-medida/">A tu medida</a>
+  <a href="/key-biscayne/">Key Biscayne by Caná</a>
+  <a href="/profesionales/">Profesionales</a>
+  <a class="btn btn-1" href="/disena/">Diseña tu mesa</a>
+</div>
+
+<main class="sub">
+<section class="sec telas" id="colecciones">
+  <div class="wrap">
+    <div class="sec-head rev">
+      <span class="eyebrow">Tejidos</span>
+      <h2>De lo esencial <em>a lo especial.</em></h2>
+      <p class="lead">Lino, algodón y estampados con aspecto natural, en una paleta pensada para combinarse: marfil, ocre, verde salvia, azul empolvado, terracota suave y amarillo mantequilla.</p>
+    </div>
+    <div class="telas-grid">
+      <div class="telas-vis rev">
+        <div class="mesa-marco"><canvas id="mesaCanvas" aria-label="Una mesa puesta con manteles Caná, vista desde arriba"></canvas></div>
+        <div class="viste" id="viste">
+          <h4>La mesa puesta <small>Combina</small></h4>
+          <div class="fila"><div class="fila-t">Mantel <b id="hFabName"></b></div><div class="chips" id="hFabrics" role="group" aria-label="Elige el mantel"></div></div>
+          <div class="fila"><div class="fila-t">Repulgo <b id="hRepName"></b></div><div class="chips" id="hRepulgos" role="group" aria-label="Elige el color del repulgo"></div></div>
+          <div class="fila"><div class="fila-t">Servilletas <b id="hNapName"></b></div><div class="chips" id="hNapkins" role="group" aria-label="Elige el color de las servilletas"></div></div>
+        </div>
+      </div>
+      <div class="telas-lista" id="cols"></div>
+    </div>
+    <div class="familias rev"><b>Familias de color</b> <span>Combina manteles, individuales y servilletas del mismo tono, o juega con un remate de contraste. Pronto iremos sumando nuestros tejidos reales, con su composición, su gramaje y su caída.</span></div>
+    <div class="piezas" id="piezas"></div>
+  </div>
+</section>
+
+<nav class="sigue" aria-label="Sigue">
+  <a class="wrap" href="/a-medida/"><span>Sigue con</span><b>A tu medida</b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+</nav>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="pie">
+      <div style="display:grid;justify-items:start;gap:16px"><a class="marca" href="/" aria-label="Caná Atelier, volver al inicio"><b>Caná</b><span class="at">atelier</span><span class="lema">EL ARTE DE COMPARTIR</span></a><p style="color:var(--tinta2);max-width:24em">Mantelería artesanal y personalizada para vestir los momentos que compartimos con quienes más queremos.</p></div>
+      <div><h5>Caná Atelier</h5><ul><li><a href="/historia/">Nuestra historia</a></li><li><a href="/historia/#taller">Los acabados</a></li><li><a href="/historia/#packaging">Packaging</a></li><li><a href="/profesionales/">Profesionales</a></li></ul></div>
+      <div><h5>Diseña</h5><ul><li><a href="/disena/">Tu mesa en 3D</a></li><li><a aria-current="page" href="/tejidos/">Tejidos</a></li><li><a href="/a-medida/#probador">Pruébalo en tu mesa</a></li><li><a href="/a-medida/">A tu medida</a></li></ul></div>
+      <div><h5>Colecciones</h5><ul><li><a href="/key-biscayne/">Key Biscayne by Caná</a></li><li><a href="/historia/#instagram">Instagram · muy pronto</a></li></ul></div>
+    </div>
+    <div class="legal"><span>© 2026 Caná Atelier · El arte de compartir</span><span>Cada mesa, una historia.</span></div>
+  </div>
+</footer>
+
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTit">
+  <div class="modal-c">
+    <span class="eyebrow" id="modalEye">Tu encargo</span>
+    <h3 id="modalTit"></h3>
+    <div id="modalBody"></div>
+    <div class="nota" id="modalNota">Todavía no vendemos online: estamos preparando las primeras piezas.</div>
+    <button class="btn btn-1" id="modalOk" type="button" style="width:100%;justify-content:center">Entendido</button>
+  </div>
+</div>
+
+<script src="/js/cana.js?v=113413f110" defer></script>
+</body>
+</html>

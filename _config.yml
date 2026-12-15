@@ -1,4 +1,6 @@
-# GitHub Pages: la web es index.html e img/. No se publican las pruebas ni el README.
+# GitHub Pages: se publican las páginas generadas, css/, js/ e img/.
 exclude:
   - pruebas
+  - fuente
+  - construir.py
   - README.md

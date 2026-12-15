@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A tu medida · Caná Atelier</title>
+<meta name="description" content="Calcula la medida exacta de tu mantel, tus servilletas y tus individuales, y pruébalo sobre una foto de tu mesa.">
+<link rel="canonical" href="https://ateliercana.com/a-medida/">
+<meta property="og:title" content="A tu medida · Caná Atelier">
+<meta property="og:description" content="Calcula la medida exacta de tu mantel, tus servilletas y tus individuales, y pruébalo sobre una foto de tu mesa.">
+<meta property="og:image" content="https://ateliercana.com/img/portada.jpg">
+<meta property="og:image:width" content="1672">
+<meta property="og:image:height" content="941">
+<meta property="og:url" content="https://ateliercana.com/a-medida/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F5F0E6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23F5F0E6'/%3E%3Ctext x='32' y='46' text-anchor='middle' font-family='Times New Roman,serif' font-size='44' fill='%23BE9A58'%3EC%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Caslon+Text:wght@400;700&family=Jost:wght@300..500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/cana.css?v=113413f110">
+</head>
+<body data-pagina="a-medida">
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="marca" href="/" aria-label="Caná Atelier, inicio"><b>Caná</b><span class="at">atelier</span><span class="lema">EL ARTE DE COMPARTIR</span></a>
+    <nav aria-label="Principal">
+      <ul>
+        <li><a href="/historia/">Nuestra historia</a></li>
+        <li><a href="/tejidos/">Tejidos</a></li>
+        <li><a aria-current="page" href="/a-medida/">A tu medida</a></li>
+        <li><a href="/key-biscayne/">Key Biscayne</a></li>
+        <li><a href="/profesionales/">Profesionales</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-1" href="/disena/">Diseña tu mesa</a>
+    <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menuMovil" aria-label="Abrir el menú"><span></span><span></span></button>
+  </div>
+</header>
+<div class="menu-movil" id="menuMovil" hidden>
+  <a href="/historia/">Nuestra historia</a>
+  <a href="/disena/">Diseña tu mesa en 3D</a>
+  <a href="/tejidos/">Tejidos</a>
+  <a href="/a-medida/#probador">Pruébalo en tu mesa</a>
+  <a aria-current="page" href="/a-medida/">A tu medida</a>
+  <a href="/key-biscayne/">Key Biscayne by Caná</a>
+  <a href="/profesionales/">Profesionales</a>
+  <a class="btn btn-1" href="/disena/">Diseña tu mesa</a>
+</div>
+
+<main class="sub">
+<section class="sec" id="medida">
+  <div class="wrap">
+    <div class="sec-head rev">
+      <span class="eyebrow">A tu medida</span>
+      <h2>Tu mantel, <em>a la medida de tu mesa.</em></h2>
+      <p class="lead">Dinos cómo es tu mesa y cuánto quieres que caiga el mantel, y te calculamos la medida exacta del mantel, las servilletas y los individuales.</p>
+    </div>
+    <div class="medida-grid">
+      <div class="panel rev">
+        <div class="campo"><div class="lbl">Forma de la mesa</div><div class="seg claro" id="mForma" role="group" aria-label="Forma de la mesa"></div></div>
+        <div class="campo" id="cLargo"><label for="mLargo">Largo <b><span id="vLargo"></span> cm</b></label><input type="range" id="mLargo" min="70" max="320" step="5"></div>
+        <div class="campo" id="cAncho"><label for="mAncho">Ancho <b><span id="vAncho"></span> cm</b></label><input type="range" id="mAncho" min="60" max="140" step="5"></div>
+        <div class="campo" id="cDiam" hidden><label for="mDiam">Diámetro <b><span id="vDiam"></span> cm</b></label><input type="range" id="mDiam" min="60" max="180" step="5"></div>
+        <div class="campo"><div class="lbl">Caída</div><div class="seg claro" id="mCaida" role="group" aria-label="Caída del mantel"></div></div>
+        <button class="btn btn-1" id="btnEncargar" type="button">Quiero este mantel</button>
+      </div>
+      <div class="resultado rev">
+        <div class="medida-num"><small>Tu mantel</small><span id="rMedida"></span></div>
+        <canvas id="planoCanvas" aria-label="Plano de tu mesa con el mantel"></canvas>
+        <div class="sugiere">
+          <div><b id="rCom"></b><span>comensales</span></div>
+          <div><b id="rServ"></b><span>servilletas de 45 × 45</span></div>
+          <div><b id="rInd"></b><span>individuales de 45 × 33</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec probador" id="probador">
+  <div class="wrap pr-grid">
+    <div class="rev sec-head" style="margin-bottom:0;max-width:none"><span class="eyebrow">En tu casa</span>
+      <h2 style="margin:16px 0 18px">Pruébalo <em>en tu mesa.</em></h2>
+      <p class="lead">Haz una foto de tu mesa y mira cómo quedaría vestida con Caná.</p>
+      <ol class="pasos">
+        <li><span class="n">1</span><div><b>Haz una foto de tu mesa</b><span>Despejada y con las cuatro esquinas a la vista, desde donde te sentarías.</span></div></li>
+        <li><span class="n">2</span><div><b>Marca sus cuatro esquinas</b><span>Con el dedo y una lupa para afinar. Si la estilista con IA está activa, lo hace ella.</span></div></li>
+        <li><span class="n">3</span><div><b>El mantel cae sobre ella</b><span>Cambia de tela, de repulgo y de caída al momento.</span></div></li>
+      </ol>
+      <span class="ia-pill off" id="iaPill"><i></i><span id="iaTxt">Marca tu mesa con el dedo</span></span>
+    </div>
+    <div class="rev">
+      <div class="escena">
+        <div class="lienzo" id="lienzo">
+          <canvas id="stage" aria-label="Tu mesa con el mantel elegido"></canvas>
+          <div class="vacio" id="vacio">
+            <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l1.6-2.2h6.8L17 8h3v11H4z"/><circle cx="12" cy="13.2" r="3.4"/></svg></div>
+            <h3>¿Cómo quedaría en tu casa?</h3>
+            <p>Usa la cámara del móvil o sube una foto de tu comedor.</p>
+            <div class="ctas">
+              <label class="btn btn-1" for="fotoCam"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l1.6-2.2h6.8L17 8h3v11H4z"/><circle cx="12" cy="13.2" r="3.4"/></svg>Hacer foto</label>
+              <label class="btn btn-2" for="fotoSubir">Subir una foto</label>
+            </div>
+            <button class="ejemplo" id="btnEjemplo" type="button">o prueba con una mesa de ejemplo</button>
+            <input class="sr" type="file" id="fotoCam" accept="image/*" capture="environment">
+            <input class="sr" type="file" id="fotoSubir" accept="image/*">
+          </div>
+          <div class="escaneo" id="escaneo" role="status" aria-live="polite"><span class="spin"></span><span id="escTxt">Buscando el tablero…</span></div>
+          <div class="guia" id="guia" role="status" aria-live="polite">
+            <svg id="guiaMesa" viewBox="0 0 64 44" aria-hidden="true"><path d="M16 8h32l12 28H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="16" cy="8" r="5"/><circle cx="48" cy="8" r="5"/><circle cx="60" cy="36" r="5"/><circle cx="4" cy="36" r="5"/></svg>
+            <span id="guiaTxt"></span>
+            <button type="button" id="btnDeshacer" class="deshacer" hidden>Deshacer</button>
+          </div>
+        </div>
+        <div class="mandos" id="mandos">
+          <div><div class="fila-t">Mantel <b id="pFabName"></b></div><div class="chips" id="pFabrics" role="group" aria-label="Elige el mantel"></div></div>
+          <div><div class="fila-t">Repulgo <b id="pRepName"></b></div><div class="chips" id="pRepulgos" role="group" aria-label="Elige el repulgo"></div></div>
+          <div style="display:flex;gap:18px;flex-wrap:wrap;align-items:end">
+            <div><div class="fila-t">Caída</div><div class="seg" id="pCaida" role="group" aria-label="Caída del mantel"></div></div>
+            <div><div class="fila-t">Mesa</div><div class="seg" id="pForma" role="group" aria-label="Forma de la mesa"></div></div>
+          </div>
+          <div class="acciones">
+            <button class="chipbtn" id="btnAntes" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 4v16M4 12h4M16 12h4"/></svg>Mantén para ver tu mesa</button>
+            <button class="chipbtn" id="btnAjustar" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 5h4M5 5v4M19 5h-4M19 5v4M5 19h4M5 19v-4M19 19h-4M19 19v-4"/></svg>Ajustar esquinas</button>
+            <button class="chipbtn" id="btnOtra" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3M18 3v4h-4M6 21v-4h4"/></svg>Otra foto</button>
+          </div>
+        </div>
+      </div>
+      <div class="estilista" id="estilista" aria-live="polite">
+        <div class="av">C</div>
+        <div><h4><span id="estTit">Tu estilista Caná</span> <small id="estBadge">IA</small></h4><p id="estTxt"></p></div>
+      </div>
+      <p class="pr-nota">Tu foto no sale de esta página salvo para que la estilista la mire, y solo si lo permites.</p>
+    </div>
+  </div>
+</section>
+
+<nav class="sigue" aria-label="Sigue">
+  <a class="wrap" href="/key-biscayne/"><span>Sigue con</span><b>Key Biscayne by Caná</b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+</nav>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="pie">
+      <div style="display:grid;justify-items:start;gap:16px"><a class="marca" href="/" aria-label="Caná Atelier, volver al inicio"><b>Caná</b><span class="at">atelier</span><span class="lema">EL ARTE DE COMPARTIR</span></a><p style="color:var(--tinta2);max-width:24em">Mantelería artesanal y personalizada para vestir los momentos que compartimos con quienes más queremos.</p></div>
+      <div><h5>Caná Atelier</h5><ul><li><a href="/historia/">Nuestra historia</a></li><li><a href="/historia/#taller">Los acabados</a></li><li><a href="/historia/#packaging">Packaging</a></li><li><a href="/profesionales/">Profesionales</a></li></ul></div>
+      <div><h5>Diseña</h5><ul><li><a href="/disena/">Tu mesa en 3D</a></li><li><a href="/tejidos/">Tejidos</a></li><li><a href="/a-medida/#probador">Pruébalo en tu mesa</a></li><li><a aria-current="page" href="/a-medida/">A tu medida</a></li></ul></div>
+      <div><h5>Colecciones</h5><ul><li><a href="/key-biscayne/">Key Biscayne by Caná</a></li><li><a href="/historia/#instagram">Instagram · muy pronto</a></li></ul></div>
+    </div>
+    <div class="legal"><span>© 2026 Caná Atelier · El arte de compartir</span><span>Cada mesa, una historia.</span></div>
+  </div>
+</footer>
+
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTit">
+  <div class="modal-c">
+    <span class="eyebrow" id="modalEye">Tu encargo</span>
+    <h3 id="modalTit"></h3>
+    <div id="modalBody"></div>
+    <div class="nota" id="modalNota">Todavía no vendemos online: estamos preparando las primeras piezas.</div>
+    <button class="btn btn-1" id="modalOk" type="button" style="width:100%;justify-content:center">Entendido</button>
+  </div>
+</div>
+
+<script src="/js/cana.js?v=113413f110" defer></script>
+</body>
+</html>

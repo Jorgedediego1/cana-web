@@ -1,0 +1,26 @@
+<section class="sec mesa3d" id="mesa">
+  <div class="wrap">
+    <div class="sec-head centro rev">
+      <span class="eyebrow">Diseña tu mesa</span>
+      <h2>Viste tu mesa <em>a tu manera.</em></h2>
+      <p class="lead">Elige el tejido, el remate, las servilletas y la caída. Gira la mesa, detenla o acércate para apreciar los tejidos y los acabados.</p>
+    </div>
+  </div>
+  <div class="escena-zona">
+    <div class="escena-marco">
+      <div class="escena3d" id="escena3d"><canvas id="c3d" tabindex="0" aria-label="Una mesa en 3D vestida con un mantel Caná. Arrástrala para girarla y usa los botones para detenerla o acercarte."></canvas></div>
+      <div class="cargando3d" id="cargando3d"><span class="spin"></span>Preparando la mesa…</div>
+      <div class="gira" id="gira"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3M18 3v4h-4M6 21v-4h4"/></svg><span id="giraTxt">Arrastra para girarla</span></div>
+      <div class="ctrl3d" role="group" aria-label="Controles de la mesa">
+        <button type="button" id="b3Pausa" aria-pressed="false" aria-label="Detener el giro" title="Detener el giro"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="7" y="5.5" width="3.2" height="13" rx="1"/><rect x="13.8" y="5.5" width="3.2" height="13" rx="1"/></svg></button>
+        <button type="button" id="b3Mas" aria-label="Acercarse" title="Acercarse"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 6v12M6 12h12"/></svg></button>
+        <button type="button" id="b3Menos" aria-label="Alejarse" title="Alejarse"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M6 12h12"/></svg></button>
+        <button type="button" id="b3Centro" aria-label="Volver a la vista inicial" title="Volver a la vista inicial"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/></svg></button>
+      </div>
+    </div>
+    <div class="dock" id="dock">
+      <div class="tabs" role="tablist" aria-label="Diseña tu mesa" id="dockTabs"></div>
+      <div id="dockPanels"></div>
+    </div>
+  </div>
+</section>

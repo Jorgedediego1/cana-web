@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{titulo}}</title>
+<meta name="description" content="{{descripcion}}">
+<link rel="canonical" href="https://ateliercana.com{{ruta}}">
+<meta property="og:title" content="{{titulo}}">
+<meta property="og:description" content="{{descripcion}}">
+<meta property="og:image" content="https://ateliercana.com/img/portada.jpg">
+<meta property="og:image:width" content="1672">
+<meta property="og:image:height" content="941">
+<meta property="og:url" content="https://ateliercana.com{{ruta}}">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F5F0E6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23F5F0E6'/%3E%3Ctext x='32' y='46' text-anchor='middle' font-family='Times New Roman,serif' font-size='44' fill='%23BE9A58'%3EC%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Caslon+Text:wght@400;700&family=Jost:wght@300..500&display=swap" rel="stylesheet">
+{{precarga}}<link rel="stylesheet" href="/css/cana.css?v={{version}}">
+</head>
+<body data-pagina="{{id}}">
+
+{{parte:nav}}
+
+<main class="{{clase_main}}">
+{{contenido}}
+</main>
+
+{{parte:pie}}
+
+<script src="/js/cana.js?v={{version}}" defer></script>
+</body>
+</html>

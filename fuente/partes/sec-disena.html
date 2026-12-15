@@ -1,0 +1,32 @@
+<section class="sec disena" id="disena">
+  <div class="wrap">
+    <div class="sec-head rev">
+      <span class="eyebrow">Tu estilista Caná</span>
+      <h2>Cuéntanos <em>cómo es tu mesa.</em></h2>
+      <p class="lead">Dile a tu estilista para qué lo quieres y qué te gusta, súbele una foto, un dibujo o tus iniciales, y mira cómo toma forma tu diseño.</p>
+    </div>
+    <div class="chat-grid">
+      <div class="chat rev">
+        <div class="chat-top"><div class="av">C</div><div><b>Tu estilista Caná</b><small id="chatModo">Te guía paso a paso</small></div><span class="badge" id="chatBadge" hidden>IA</span></div>
+        <div class="chat-log" id="chatLog" aria-live="polite"></div>
+        <div class="chat-chips" id="chatChips"></div>
+        <form class="chat-in" id="chatForm">
+          <label class="adj" for="chatFoto" title="Añadir una foto, un dibujo o un logo" aria-label="Añadir una foto, un dibujo o un logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.5l-8.4 8.4a5 5 0 0 1-7.1-7.1l8.4-8.4a3.3 3.3 0 0 1 4.7 4.7l-8.4 8.4a1.7 1.7 0 0 1-2.4-2.4l7.7-7.7"/></svg></label>
+          <input class="sr" type="file" id="chatFoto" accept="image/*">
+          <input type="text" id="chatTxt" placeholder="Escribe aquí…" aria-label="Tu mensaje" autocomplete="off">
+          <button type="submit" aria-label="Enviar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </form>
+      </div>
+      <div class="diseno rev">
+        <div class="diseno-marco"><canvas id="disenoCanvas" aria-label="Tu diseño"></canvas></div>
+        <dl class="ficha" id="ficha"></dl>
+        <div class="diseno-acc"><button class="btn btn-2" id="btnVer3D" type="button">Verlo en la mesa 3D</button><button class="btn btn-1" id="btnEncargarD" type="button">Me interesa este diseño</button></div>
+      </div>
+    </div>
+    <div class="aplic" id="aplic" hidden>
+      <h3>Así lo puedes <em>usar</em></h3>
+      <div class="aplic-grid" id="aplicGrid"></div>
+      <div class="combina" id="combina"></div>
+    </div>
+  </div>
+</section>
