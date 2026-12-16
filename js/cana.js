@@ -1166,6 +1166,21 @@ function telaCompleta(d, drop) {
   const CL = d.round ? d.D + 2 * drop : d.L + 2 * drop, CW = d.round ? CL : d.W + 2 * drop;
   const ppm = Math.min(760, 2048 / Math.max(CL, CW)), W = Math.round(CL * ppm), H = Math.round(CW * ppm), c = cv(W, H), x = c.getContext('2d');
   const s = (TILE_CM / 100 * ppm) / TEX; x.save(); x.scale(s, s); x.fillStyle = x.createPattern(tex(S.fabric), 'repeat'); x.fillRect(0, 0, W / s + 2, H / s + 2); x.restore();
+  // el lino de verdad no es liso: hilos algo más claros u oscuros, a lo largo y a lo ancho
+  const r = rng(77); x.save(); x.lineCap = 'round';
+  for (let i = 0, n = Math.round(W * H / 900); i < n; i++) {
+    const hor = r() < .5, a = r() * (hor ? H : W), b0 = r() * (hor ? W : H), len = (.015 + r() * .07) * ppm;
+    x.strokeStyle = r() < .55 ? `rgba(255,252,244,${.07 + r() * .09})` : `rgba(80,62,40,${.035 + r() * .05})`; x.lineWidth = .7 + r() * 1.1; x.beginPath();
+    if (hor) { x.moveTo(b0, a); x.lineTo(b0 + len, a); } else { x.moveTo(a, b0); x.lineTo(a, b0 + len); } x.stroke();
+  }
+  x.restore();
+  // dobladillo: una banda doble de 1,2 cm junto al borde, con su pespunte
+  const b = .012 * ppm; x.save();
+  const borde = (ins, ancho, col) => { x.lineWidth = ancho; x.strokeStyle = col; x.beginPath(); if (d.round) x.arc(W / 2, H / 2, W / 2 - ins, 0, TAU); else x.rect(ins, ins, W - 2 * ins, H - 2 * ins); x.stroke(); };
+  borde(b / 2, b, 'rgba(70,52,30,.05)');
+  borde(b, 1.1, 'rgba(70,52,30,.16)');
+  borde(b + 1.2, .8, 'rgba(255,252,244,.35)');
+  x.restore();
   pintaMotivos(x, W / 2, H / 2, ppm, d, drop);
   // bordado habitual: solo «Caná», discreto, en la caída delantera
   if (drop >= .18) {
@@ -1512,7 +1527,8 @@ Termina SIEMPRE tu mensaje con una última línea que empiece por «Opciones:» 
 /* ---------- LA MESA EN 3D (después de la presentación de la marca) ---------- */
 const mesa3d = $('#c3d') && (() => {
   const host = $('#escena3d'), canvas = $('#c3d');
-  const TOPY = .76, SETTLE = 260, VEL = .075;
+  // tela: BEND es la rigidez al doblarse (lino suelto) y COMP cuánto se resiste a arrugarse
+  const TOPY = .76, SETTLE = 300, VEL = .075, BEND = .1, COMP = .3, RC = .03, HEMG = 3;
   let THREE = null, R = null, scene, cam, tableG = null, clothMesh = null, clothMat = null, clothTex = null, bumpTex = null, hemMesh = null, hemMat = null, setG = null, napMat = null, contact = null, woodMat = null;
   let C = null, visible = false, raf = 0, setAnim = null, pend = null, ready = false, empezado = false, last = 0, hemTick = 0, primera = true;
   const V = { th: .62, ph: 1.2, r: 5, tTh: .62, tPh: 1.2, zoom: 1, tZoom: 1, base: 4, ty: .58, vel: 0, auto: !RM, pausa: RM, idle: 0, foco: 0, ext: 1 };
@@ -1534,15 +1550,22 @@ const mesa3d = $('#c3d') && (() => {
     for (let i = 0; i < 150; i++) { const y0 = r() * 512, a = 2 + r() * 6, f = 1 + Math.floor(r() * 3); x.strokeStyle = `rgba(${r() < .5 ? '120,86,52' : '232,205,170'},${.07 + r() * .12})`; x.lineWidth = .8 + r() * 2.2; x.beginPath(); for (let xx = 0; xx <= 512; xx += 8) { const yy = y0 + Math.sin(xx / 512 * TAU * f + i) * a; xx ? x.lineTo(xx, yy) : x.moveTo(xx, yy); } x.stroke(); }
     return c;
   }
-  function cordCanvas() {
-    const c = cv(64, 32), x = c.getContext('2d'); x.fillStyle = '#FFFFFF'; x.fillRect(0, 0, 64, 32);
-    x.strokeStyle = 'rgba(0,0,0,.22)'; x.lineWidth = 6;
-    for (let k = -64; k < 128; k += 14) { x.beginPath(); x.moveTo(k, 0); x.lineTo(k + 18, 32); x.stroke(); }
+  function cordCanvas(relieve) {
+    // remallado: puntadas apretadas en diagonal que envuelven el canto, cada una con su sombra y su brillo
+    const W = 128, H = 32, c = cv(W, H), x = c.getContext('2d');
+    x.fillStyle = relieve ? '#2A2A2A' : '#9C9C9C'; x.fillRect(0, 0, W, H);
+    x.lineCap = 'round';
+    for (let k = -2; k < 6; k++) {
+      const x0 = k * 32 + 6, raya = (w, col, dx) => { x.strokeStyle = col; x.lineWidth = w; x.beginPath(); x.moveTo(x0 + dx, -6); x.lineTo(x0 + dx + 22, H + 6); x.stroke(); };
+      raya(25, relieve ? '#5A5A5A' : '#C4C4C4', 0);
+      raya(19, relieve ? '#B4B4B4' : '#EDEDED', -1);
+      raya(7, relieve ? '#FFFFFF' : '#FFFFFF', -4);
+    }
     return c;
   }
   function weaveCanvas() {
-    // trama de lino para el relieve: hilos irregulares en las dos direcciones
-    const S = 256, c = cv(S, S), x = c.getContext('2d'), img = x.createImageData(S, S), d = img.data, r = rng(31);
+    // trama de lino para el relieve: hilos irregulares en las dos direcciones, con nudos (slubs) de hilo más grueso
+    const S = 512, c = cv(S, S), x = c.getContext('2d'), img = x.createImageData(S, S), d = img.data, r = rng(31);
     const row = new Float32Array(S), col = new Float32Array(S);
     for (let i = 0; i < S; i++) { row[i] = (r() - .5) * 40 + (r() < .07 ? (r() - .5) * 70 : 0); col[i] = (r() - .5) * 40 + (r() < .07 ? (r() - .5) * 70 : 0); }
     for (let y = 0; y < S; y++) for (let X = 0; X < S; X++) {
@@ -1550,7 +1573,13 @@ const mesa3d = $('#c3d') && (() => {
       const v = 128 + (cell ? row[y] : col[X]) * .8 + (cell ? 18 : -18) + (r() - .5) * 26;
       d[k] = d[k + 1] = d[k + 2] = clamp(v, 0, 255); d[k + 3] = 255;
     }
-    x.putImageData(img, 0, 0); return c;
+    x.putImageData(img, 0, 0);
+    for (let i = 0; i < 90; i++) {
+      const hor = r() < .5, a = Math.floor(r() * S / 2) * 2 + 1, b0 = r() * S, len = 14 + r() * 60, w = 1.6 + r() * 1.6;
+      x.strokeStyle = `rgba(255,255,255,${.25 + r() * .3})`; x.lineWidth = w; x.lineCap = 'round'; x.beginPath();
+      if (hor) { x.moveTo(b0, a); x.lineTo(b0 + len, a); } else { x.moveTo(a, b0); x.lineTo(a, b0 + len); } x.stroke();
+    }
+    return c;
   }
   function rattanCanvas() {
     // bajoplato de fibra trenzada: anillos con puntadas radiales
@@ -1606,12 +1635,13 @@ const mesa3d = $('#c3d') && (() => {
     if (tableG) { scene.remove(tableG); tableG.traverse(m => m.geometry && m.geometry.dispose()); }
     tableG = new THREE.Group();
     if (d.round) {
-      const top = new THREE.Mesh(new THREE.CylinderGeometry(d.D / 2, d.D / 2, .04, 72), woodMat); top.position.y = TOPY - .02;
+      // el tablero queda un poco por dentro del mantel para que su canto nunca asome por la tela
+      const top = new THREE.Mesh(new THREE.CylinderGeometry(d.D / 2 - .015, d.D / 2 - .015, .04, 72), woodMat); top.position.y = TOPY - .02;
       const col = new THREE.Mesh(new THREE.CylinderGeometry(.05, .07, TOPY - .07, 24), woodMat); col.position.y = (TOPY - .07) / 2 + .035;
       const base = new THREE.Mesh(new THREE.CylinderGeometry(.26, .3, .03, 48), woodMat); base.position.y = .015;
       tableG.add(top, col, base);
     } else {
-      const top = new THREE.Mesh(new THREE.BoxGeometry(d.L, .04, d.W), woodMat); top.position.y = TOPY - .02; tableG.add(top);
+      const top = new THREE.Mesh(new THREE.BoxGeometry(d.L - .03, .04, d.W - .03), woodMat); top.position.y = TOPY - .02; tableG.add(top);
       const h = TOPY - .04, lx = d.L / 2 - .08, lz = d.W / 2 - .08;
       for (const sx of [-1, 1]) for (const sz of [-1, 1]) { const leg = new THREE.Mesh(new THREE.CylinderGeometry(.026, .018, h, 16), woodMat); leg.position.set(sx * lx, h / 2, sz * lz); tableG.add(leg); }
     }
@@ -1631,8 +1661,8 @@ const mesa3d = $('#c3d') && (() => {
         if (i < NX) con(id(i, j), id(i + 1, j), 1);
         if (j < NZ) con(id(i, j), id(i, j + 1), 1);
         if (i < NX && j < NZ) { con(id(i, j), id(i + 1, j + 1), .85); con(id(i + 1, j), id(i, j + 1), .85); I.push(id(i, j), id(i, j + 1), id(i + 1, j), id(i + 1, j), id(i, j + 1), id(i + 1, j + 1)); }
-        if (i < NX - 1) con(id(i, j), id(i + 2, j), .22);
-        if (j < NZ - 1) con(id(i, j), id(i, j + 2), .22);
+        if (i < NX - 1) con(id(i, j), id(i + 2, j), BEND);
+        if (j < NZ - 1) con(id(i, j), id(i, j + 2), BEND);
       }
       for (let i = 0; i <= NX; i++) hem.push(id(i, 0));
       for (let j = 1; j <= NZ; j++) hem.push(id(NX, j));
@@ -1648,8 +1678,8 @@ const mesa3d = $('#c3d') && (() => {
       for (let k = 1; k <= NR; k++) for (let s = 0; s < NS; s++) {
         con(id(k, s), id(k, s + 1), 1);
         if (k < NR) { con(id(k, s), id(k + 1, s), 1); con(id(k, s), id(k + 1, s + 1), .85); con(id(k, s + 1), id(k + 1, s), .85); I.push(id(k, s), id(k, s + 1), id(k + 1, s), id(k + 1, s), id(k, s + 1), id(k + 1, s + 1)); }
-        if (k < NR - 1) con(id(k, s), id(k + 2, s), .22);
-        con(id(k, s), id(k, s + 2), .22);
+        if (k < NR - 1) con(id(k, s), id(k + 2, s), BEND);
+        con(id(k, s), id(k, s + 2), BEND);
       }
       for (let s = 0; s < NS; s++) hem.push(id(NR, s));
       CLx = CWx = 2 * Rc;
@@ -1664,13 +1694,13 @@ const mesa3d = $('#c3d') && (() => {
       const a = k3[k * 3] * 3, b = k3[k * 3 + 1] * 3, w = k3[k * 3 + 2];
       const dx = p[b] - p[a], dy = p[b + 1] - p[a + 1], dz = p[b + 2] - p[a + 2];
       const d = Math.sqrt(dx * dx + dy * dy + dz * dz) || 1e-9;
-      let f = (d - r[k]) / d * .5 * w; if (d < r[k]) f *= .45;
+      let f = (d - r[k]) / d * .5 * w; if (d < r[k]) f *= COMP;
       p[a] += dx * f; p[a + 1] += dy * f; p[a + 2] += dz * f;
       p[b] -= dx * f; p[b + 1] -= dy * f; p[b + 2] -= dz * f;
     }
   }
   function collide(c) {
-    const p = c.pos, q = c.prev, d = c.d, top = TOPY + .004, mg = .007;
+    const p = c.pos, q = c.prev, d = c.d, top = TOPY + .004, mg = .01;
     for (let i = 0; i < c.n * 3; i += 3) {
       if (p[i + 1] < .006) p[i + 1] = .006;
       const x = p[i], y = p[i + 1], z = p[i + 2];
@@ -1681,6 +1711,9 @@ const mesa3d = $('#c3d') && (() => {
         else { const k = Rr / (rr || 1e-6); p[i] = x * k; p[i + 2] = z * k; }
       } else {
         const hx = d.L / 2 + mg, hz = d.W / 2 + mg; if (Math.abs(x) >= hx || Math.abs(z) >= hz) continue;
+        // esquinas redondeadas: la tela resbala por la esquina en vez de engancharse en ella
+        const ex = Math.abs(x) - (hx - RC), ez = Math.abs(z) - (hz - RC);
+        if (ex > 0 && ez > 0) { const e = Math.hypot(ex, ez); if (e >= RC) continue; if (y > TOPY - .04) { p[i + 1] = top; q[i] += (x - q[i]) * .8; q[i + 2] += (z - q[i + 2]) * .8; continue; } const k = RC / (e || 1e-6); p[i] = Math.sign(x) * (hx - RC + ex * k); p[i + 2] = Math.sign(z) * (hz - RC + ez * k); continue; }
         if (y > TOPY - .04) { p[i + 1] = top; q[i] += (x - q[i]) * .8; q[i + 2] += (z - q[i + 2]) * .8; }
         else if (hx - Math.abs(x) < hz - Math.abs(z)) p[i] = Math.sign(x) * hx; else p[i + 2] = Math.sign(z) * hz;
       }
@@ -1694,6 +1727,8 @@ const mesa3d = $('#c3d') && (() => {
         p[i] += (x - q[i]) * .975; p[i + 1] += (y - q[i + 1]) * .975 - g; p[i + 2] += (z - q[i + 2]) * .975;
         q[i] = x; q[i + 1] = y; q[i + 2] = z;
       }
+      // el dobladillo pesa más que la tela: tira del borde y la caída queda recta
+      for (const h of c.hem) p[h * 3 + 1] -= g * HEMG;
       for (let it = 0; it < 6; it++) { relax(c); if (it & 1) collide(c); }
       collide(c);
     }
@@ -1702,9 +1737,9 @@ const mesa3d = $('#c3d') && (() => {
   function updateHem() {
     const pts = C.hem.map(i => new THREE.Vector3(C.pos[i * 3], C.pos[i * 3 + 1], C.pos[i * 3 + 2]));
     const curve = new THREE.CatmullRomCurve3(pts, true, 'centripetal');
-    const geo = new THREE.TubeGeometry(curve, Math.min(720, pts.length * 3), .0036, 6, true);
+    const geo = new THREE.TubeGeometry(curve, Math.min(900, pts.length * 4), .0034, 8, true);
     if (hemMesh) { hemMesh.geometry.dispose(); hemMesh.geometry = geo; } else { hemMesh = new THREE.Mesh(geo, hemMat); hemMesh.castShadow = true; hemMesh.frustumCulled = false; scene.add(hemMesh); }
-    hemMat.map.repeat.set(Math.max(1, curve.getLength() / .005), 1);
+    const rep = Math.max(1, curve.getLength() / .005); hemMat.map.repeat.set(rep, 1); hemMat.bumpMap.repeat.set(rep, 1);
   }
 
   /* ---- la mesa puesta, como en la portada ---- */
@@ -1854,7 +1889,7 @@ const mesa3d = $('#c3d') && (() => {
     geo.setIndex(new THREE.BufferAttribute(C.idx, 1));
     geo.computeVertexNormals();
     clothMesh = new THREE.Mesh(geo, clothMat); clothMesh.castShadow = true; clothMesh.receiveShadow = true; clothMesh.frustumCulled = false; scene.add(clothMesh);
-    bumpTex.repeat.set(C.CL / .07, C.CW / .07);
+    bumpTex.repeat.set(C.CL / .06, C.CW / .06);
     hideSet(); updateHem();
     const sx = (d.round ? d.D : d.L) + .9, sz = (d.round ? d.D : d.W) + .9; contact.scale.set(sx, sz, 1);
     V.ext = d.round ? d.D / 2 + S.caida / 100 : 0;
@@ -1980,8 +2015,8 @@ const mesa3d = $('#c3d') && (() => {
     contact = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: ct, transparent: true, depthWrite: false })); contact.rotation.x = -Math.PI / 2; contact.position.y = .002; scene.add(contact);
     woodMat = new THREE.MeshStandardMaterial({ map: canvasTex(woodCanvas(), [1, 1]), roughness: .58 });
     bumpTex = canvasTex(weaveCanvas(), [20, 20], false);
-    clothMat = new THREE.MeshPhysicalMaterial({ side: THREE.DoubleSide, roughness: .95, metalness: 0, sheen: .55, sheenRoughness: .8, sheenColor: new THREE.Color(0xFFF6EA), bumpMap: bumpTex, bumpScale: .9, envMapIntensity: .55 });
-    hemMat = new THREE.MeshStandardMaterial({ color: REP[S.repulgo].color, roughness: .62, map: canvasTex(cordCanvas()) });
+    clothMat = new THREE.MeshPhysicalMaterial({ side: THREE.DoubleSide, roughness: .93, metalness: 0, sheen: .6, sheenRoughness: .75, sheenColor: new THREE.Color(0xFFF6EA), bumpMap: bumpTex, bumpScale: 1.35, envMapIntensity: .55 });
+    hemMat = new THREE.MeshStandardMaterial({ color: REP[S.repulgo].color, roughness: .55, map: canvasTex(cordCanvas()), bumpMap: canvasTex(cordCanvas(true), null, false), bumpScale: 2.2 });
     napMat = new THREE.MeshStandardMaterial({ map: canvasTex(napkinCanvas()), roughness: .92 });
     rebuild();
     resize(); new ResizeObserver(resize).observe(host);
