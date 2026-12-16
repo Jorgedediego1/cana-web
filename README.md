@@ -8,4 +8,6 @@ Web de Caná Atelier («El arte de compartir»), en varias páginas, sin depende
 - Páginas: `/`, `/historia/`, `/disena/`, `/tejidos/`, `/a-medida/`, `/key-biscayne/`, `/profesionales/`.
 - GitHub Pages publica la raíz de `main` en https://ateliercana.com (`CNAME`). `_config.yml` deja fuera `fuente/`, `pruebas/`, este README y el generador.
 - Prueba: sirve la carpeta con `python3 -I -m http.server <puerto> --bind 127.0.0.1` y lanza `GPU=1 node pruebas/paginas.mjs http://127.0.0.1:<puerto> <carpeta>`.
-- Las fotos de los dosieres son referencias internas y no se publican. La única foto publicada es la portada aprobada (`img/portada*`).
+- Fotos (V3, 16-dic-2026): la portada aprobada (`img/portada*`) y las del paquete V3 de Caná en `img/v3/` (WebP, recortadas sin botones de ChatGPT, fichas de imprenta ni la firma de la tarjeta). Los productos aún no confeccionados llevan «Propuesta de diseño», y las personalizaciones para establecimientos, «no es una colaboración». El taller ilustrado se presenta como ilustración.
+- Fotos con derechos por confirmar: van en `fuente/` entre `<!--pendiente-->` y `<!--/pendiente-->`, con su sustituta entre `<!--reserva-->` y `<!--/reserva-->`. `construir.py` publica las reservas; `--con-pendientes` las cambia por las pendientes. Sus archivos están en `.gitignore` y no se suben hasta que Caná confirme que son suyas.
+- `img/v3/mesa-3d.webp` es una captura de la propia mesa 3D de la web.

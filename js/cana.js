@@ -519,7 +519,7 @@ function drawPieza(canvas, kind) {
 }
 function buildPiezas() {
   const box = $('#piezas'); if (!box) return; box.innerHTML = '';
-  const data = [['manteles', 'Manteles', 'A la medida exacta de tu mesa.'], ['individuales', 'Individuales', 'Rectangulares, redondeados o con ondas amplias y suaves.'], ['servilletas', 'Servilletas', 'Para combinar colores y estampados.']];
+  const data = [['manteles', 'Manteles', 'A la medida exacta de tu mesa.'], ['individuales', 'Individuales', 'Rectos o redondeados, con remallado fino o bordado personalizado.'], ['servilletas', 'Servilletas', 'Para combinar colores y estampados.']];
   for (const [k, t, d] of data) {
     const el = document.createElement('div'); el.className = 'pieza rev'; el.innerHTML = `<canvas aria-hidden="true"></canvas><div><h3>${t}</h3><p>${d}</p></div>`; box.appendChild(el);
     const canvas = $('canvas', el); requestAnimationFrame(() => drawPieza(canvas, k));

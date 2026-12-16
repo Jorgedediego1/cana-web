@@ -7,11 +7,17 @@
 
 Uso: python3 -I construir.py      (escribe index.html y <ruta>/index.html)
      python3 -I construir.py --comprobar   (falla si algo generado no está al día)
+     python3 -I construir.py --con-pendientes   (incluye las fotos con derechos por confirmar)
+
+Fotos con derechos por confirmar: van entre <!--pendiente--> y <!--/pendiente-->, y lo que
+las sustituye mientras tanto entre <!--reserva--> y <!--/reserva-->. Por defecto se publican
+las reservas; con --con-pendientes, las pendientes. Sus archivos no se suben (.gitignore).
 """
 import hashlib, pathlib, re, sys
 
 RAIZ = pathlib.Path(__file__).resolve().parent
 FUENTE = RAIZ / 'fuente'
+CON_PENDIENTES = '--con-pendientes' in sys.argv
 ORDEN = ['inicio', 'historia', 'disena', 'tejidos', 'a-medida', 'key-biscayne', 'profesionales']
 
 
@@ -30,6 +36,12 @@ def pagina(id_):
     datos['id'] = id_
     datos['contenido'] = cuerpo.strip('\n')
     return datos
+
+
+def filtra(html):
+    quita, deja = ('reserva', 'pendiente') if CON_PENDIENTES else ('pendiente', 'reserva')
+    html = re.sub(r'[ \t]*<!--%s-->.*?<!--/%s-->[ \t]*\n?' % (quita, quita), '', html, flags=re.S)
+    return re.sub(r'<!--/?%s-->' % deja, '', html)
 
 
 def version():
@@ -68,7 +80,9 @@ def generar():
         # el menú marca la página en la que estás
         if not inicio:
             html = re.sub(r'<a ((?:(?!>)[^h]|h(?!ref=))*)href="%s"' % re.escape(d['ruta']), r'<a \1aria-current="page" href="%s"' % d['ruta'], html)
+        html = filtra(html)
         assert '{{' not in html, f'{d["id"]}: queda una marca sin rellenar'
+        assert 'pendiente-->' not in html and 'reserva-->' not in html, f'{d["id"]}: bloque de fotos sin cerrar'
         destino = RAIZ / ('index.html' if inicio else d['ruta'].strip('/') + '/index.html')
         salida[destino] = html
     return salida
