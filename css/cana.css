@@ -618,3 +618,21 @@ main.sub>section:first-child.mesa3d{padding-top:calc(var(--navH) + clamp(36px,4.
   .galeria.m3 .tipo{font-size:.55rem;letter-spacing:.16em}
   .galeria.m2 .sello{left:8px;top:8px;padding:4px 8px 3px;font-size:.5rem;letter-spacing:.14em}
 }
+
+/* V4 · Primera colección (23-dic-2026): manteles, individuales y servilletas, la mesa de Key Biscayne y mesas frente al mar */
+.bloque{margin-top:clamp(48px,6vw,84px)}
+.bloque-tit{display:grid;gap:8px;margin-bottom:24px;max-width:640px}
+.bloque-tit h3{font-family:var(--display);font-size:clamp(1.7rem,3vw,2.3rem);line-height:1.12}
+.bloque-tit p{color:var(--tinta2)}
+.coleccion-nota{margin-top:0}
+.g5{display:flex;flex-wrap:wrap;justify-content:center}
+.g5>.foto{flex:0 1 calc((100% - 4 * clamp(16px,2.2vw,26px)) / 5)}
+.kb-mesa-ind,.kb-mar-g{margin-top:clamp(18px,2.4vw,28px)}
+.mesas-mar{margin-top:clamp(56px,7vw,100px)}
+@media (max-width:900px){.g5>.foto{flex-basis:calc((100% - 2 * clamp(16px,2.2vw,26px)) / 3)}}
+@media (max-width:560px){
+  .g5{gap:14px}
+  .g5>.foto{flex-basis:calc((100% - 14px) / 2)}
+  .g5 figcaption b{font-size:.98rem}
+  .kb-mar-heroe .marco{aspect-ratio:4/3}
+}
